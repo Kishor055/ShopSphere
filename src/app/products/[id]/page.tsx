@@ -6,12 +6,13 @@ import { MOCK_PRODUCTS } from '@/lib/mock-data';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Star, Shield, Truck, RefreshCcw, ShoppingCart, ArrowLeft } from 'lucide-react';
+import { Star, Shield, Truck, RefreshCcw, ShoppingCart, ArrowLeft, ImageOff } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { aiProductDescriptionGeneration } from '@/ai/flows/ai-product-description-generation';
 import { Toaster } from '@/components/ui/toaster';
 import { useToast } from '@/hooks/use-toast';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -62,6 +63,8 @@ export default function ProductDetail() {
     });
   };
 
+  const imageHint = PlaceHolderImages.find(img => img.id === product.id)?.imageHint || 'product hardware';
+
   return (
     <div className="min-h-screen bg-background pb-20">
       <Header />
@@ -74,13 +77,20 @@ export default function ProductDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Image Section */}
           <div className="relative aspect-square bg-secondary/30 rounded-3xl overflow-hidden">
-            <Image
-              src={product.image}
-              alt={product.name}
-              fill
-              className="object-cover"
-              priority
-            />
+            {product.image ? (
+              <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                className="object-cover"
+                priority
+                data-ai-hint={imageHint}
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center bg-secondary/50">
+                <ImageOff className="w-20 h-20 text-muted-foreground opacity-20" />
+              </div>
+            )}
           </div>
 
           {/* Details Section */}

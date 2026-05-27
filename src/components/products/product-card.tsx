@@ -2,12 +2,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Star, ShoppingCart, Eye } from 'lucide-react';
+import { Star, ShoppingCart, Eye, ImageOff } from 'lucide-react';
 import { Product } from '@/lib/types';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 interface ProductCardProps {
   product: Product;
@@ -37,16 +38,25 @@ export default function ProductCard({ product }: ProductCardProps) {
     });
   };
 
+  const imageHint = PlaceHolderImages.find(img => img.id === product.id)?.imageHint || 'product tech';
+
   return (
     <Card className="group relative overflow-hidden bg-card border-border/50 hover:border-primary/50 transition-all duration-300">
       <Link href={`/products/${product.id}`} className="block">
         <div className="relative aspect-square overflow-hidden bg-secondary/30">
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-110"
-          />
+          {product.image ? (
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              className="object-cover transition-transform duration-500 group-hover:scale-110"
+              data-ai-hint={imageHint}
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center bg-secondary/50">
+              <ImageOff className="w-10 h-10 text-muted-foreground opacity-20" />
+            </div>
+          )}
           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
             <Button size="icon" variant="secondary" className="rounded-full">
               <Eye className="w-4 h-4" />
