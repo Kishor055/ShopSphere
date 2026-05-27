@@ -1,0 +1,40 @@
+{
+  "placeholderImages": [
+    {
+      "id": "prod1",
+      "description": "Premium Wireless Headphones",
+      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageHint": "wireless headphones"
+    },
+    {
+      "id": "prod2",
+      "description": "Minimalist Smart Watch",
+      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageHint": "smart watch"
+    },
+    {
+      "id": "prod3",
+      "description": "Ergonomic Mechanical Keyboard",
+      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageHint": "mechanical keyboard"
+    },
+    {
+      "id": "prod4",
+      "description": "High-Definition Web Camera",
+      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageHint": "web camera"
+    },
+    {
+      "id": "prod5",
+      "description": "Ultra-Slim Laptop",
+      "imageUrl": "https://picsum.photos/seed/105/600/400",
+      "imageHint": "slim laptop"
+    },
+    {
+      "id": "prod6",
+      "description": "Noise Cancelling Earbuds",
+      "imageUrl": "https://picsum.photos/seed/106/600/400",
+      "imageHint": "noise earbuds"
+    }
+  ]
+}
