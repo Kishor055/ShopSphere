@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -35,6 +36,30 @@
       "description": "Noise Cancelling Earbuds",
       "imageUrl": "https://picsum.photos/seed/106/600/400",
       "imageHint": "noise earbuds"
+    },
+    {
+      "id": "prod7",
+      "description": "Smart Home Hub",
+      "imageUrl": "https://picsum.photos/seed/107/600/400",
+      "imageHint": "home hub"
+    },
+    {
+      "id": "prod8",
+      "description": "Pro DSLR Camera",
+      "imageUrl": "https://picsum.photos/seed/108/600/400",
+      "imageHint": "dslr camera"
+    },
+    {
+      "id": "prod9",
+      "description": "Gaming Mouse",
+      "imageUrl": "https://picsum.photos/seed/109/600/400",
+      "imageHint": "gaming mouse"
+    },
+    {
+      "id": "prod10",
+      "description": "Portable SSD",
+      "imageUrl": "https://picsum.photos/seed/110/600/400",
+      "imageHint": "portable ssd"
     }
   ]
 }

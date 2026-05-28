@@ -1,3 +1,4 @@
+
 export interface Product {
   id: string;
   name: string;
@@ -9,6 +10,8 @@ export interface Product {
   rating: number;
   reviews: number;
   features: string[];
+  onSale?: boolean;
+  discountPrice?: number;
 }
 
 export interface CartItem extends Product {

@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -6,11 +7,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useState, useEffect } from 'react';
 import { Badge } from '@/components/ui/badge';
+import { useRouter } from 'next/navigation';
 
 export default function Header() {
   const [cartCount, setCartCount] = useState(0);
+  const [searchValue, setSearchValue] = useState('');
+  const router = useRouter();
 
-  // Simulated cart listener
   useEffect(() => {
     const updateCart = () => {
       const savedCart = localStorage.getItem('charthub_cart');
@@ -29,6 +32,15 @@ export default function Header() {
       window.removeEventListener('cart-updated', updateCart);
     }
   }, []);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchValue.trim()) {
+      router.push(`/?q=${encodeURIComponent(searchValue.trim())}`);
+    } else {
+      router.push('/');
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md">
@@ -56,13 +68,15 @@ export default function Header() {
           </nav>
         </div>
 
-        <div className="flex-1 max-w-md hidden md:flex relative">
+        <form onSubmit={handleSearch} className="flex-1 max-w-md hidden md:flex relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input 
             placeholder="Search innovative tech..." 
             className="pl-10 bg-secondary/50 border-none focus-visible:ring-1 focus-visible:ring-primary"
+            value={searchValue}
+            onChange={(e) => setSearchValue(e.target.value)}
           />
-        </div>
+        </form>
 
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="icon" className="md:hidden">

@@ -1,8 +1,9 @@
+
 "use client";
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Star, ShoppingCart, Eye, ImageOff } from 'lucide-react';
+import { Star, ShoppingCart, Eye, ImageOff, Zap } from 'lucide-react';
 import { Product } from '@/lib/types';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -65,6 +66,11 @@ export default function ProductCard({ product }: ProductCardProps) {
           <Badge className="absolute top-3 left-3 bg-background/80 backdrop-blur-md text-foreground border-none">
             {product.category}
           </Badge>
+          {product.onSale && (
+            <Badge className="absolute top-3 right-3 bg-accent text-accent-foreground border-none flex gap-1 items-center">
+              <Zap className="w-3 h-3" /> SALE
+            </Badge>
+          )}
         </div>
         
         <CardContent className="p-4">
@@ -80,10 +86,15 @@ export default function ProductCard({ product }: ProductCardProps) {
           <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
             {product.description}
           </p>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
             <span className="text-xl font-bold text-foreground">
-              ${product.price}
+              ${product.discountPrice || product.price}
             </span>
+            {product.onSale && (
+              <span className="text-sm text-muted-foreground line-through">
+                ${product.price}
+              </span>
+            )}
           </div>
         </CardContent>
       </Link>
