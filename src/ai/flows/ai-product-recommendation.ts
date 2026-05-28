@@ -35,7 +35,12 @@ const AiProductRecommendationOutputSchema = z.object({
 export type AiProductRecommendationOutput = z.infer<typeof AiProductRecommendationOutputSchema>;
 
 export async function aiProductRecommendation(input: AiProductRecommendationInput): Promise<AiProductRecommendationOutput> {
-  return aiProductRecommendationFlow(input);
+  try {
+    return await aiProductRecommendationFlow(input);
+  } catch (error) {
+    console.warn('AI Recommendation service unavailable, returning empty results.', error);
+    return { recommendedProducts: [] };
+  }
 }
 
 const prompt = ai.definePrompt({

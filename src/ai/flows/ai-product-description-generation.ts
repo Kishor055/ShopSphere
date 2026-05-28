@@ -28,7 +28,12 @@ export type AiProductDescriptionGenerationOutput = z.infer<typeof AiProductDescr
 export async function aiProductDescriptionGeneration(
   input: AiProductDescriptionGenerationInput
 ): Promise<AiProductDescriptionGenerationOutput> {
-  return aiProductDescriptionGenerationFlow(input);
+  try {
+    return await aiProductDescriptionGenerationFlow(input);
+  } catch (error) {
+    console.warn('AI Description service unavailable, using fallback.', error);
+    return { description: `Premium ${input.productName} by ${input.brand}. Featuring ${input.keyFeatures.join(', ')}.` };
+  }
 }
 
 const aiProductDescriptionGenerationPrompt = ai.definePrompt({

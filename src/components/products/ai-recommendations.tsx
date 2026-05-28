@@ -4,28 +4,39 @@ import { useEffect, useState } from 'react';
 import { aiProductRecommendation, AiProductRecommendationOutput } from '@/ai/flows/ai-product-recommendation';
 import { MOCK_PRODUCTS } from '@/lib/mock-data';
 import ProductCard from './product-card';
-import { Sparkles, Loader2 } from 'lucide-react';
+import { Sparkles, Loader2, RefreshCw } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export default function AIRecommendations() {
   const [recommendations, setRecommendations] = useState<AiProductRecommendationOutput | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  const fetchRecs = async () => {
+    setLoading(true);
+    setError(false);
+    try {
+      const result = await aiProductRecommendation({
+        browsingHistory: [
+          { productId: 'prod1', productName: 'Wireless Headphones', category: 'Audio' },
+          { productId: 'prod3', productName: 'Mechanical Keyboard', category: 'Computing' }
+        ]
+      });
+      if (result && result.recommendedProducts && result.recommendedProducts.length > 0) {
+        setRecommendations(result);
+      } else {
+        // This might happen if the flow returned empty due to 503 internal catch
+        setRecommendations(null);
+      }
+    } catch (e) {
+      console.error("AI Recs failed", e);
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    async function fetchRecs() {
-      try {
-        const result = await aiProductRecommendation({
-          browsingHistory: [
-            { productId: 'prod1', productName: 'Wireless Headphones', category: 'Audio' },
-            { productId: 'prod3', productName: 'Mechanical Keyboard', category: 'Computing' }
-          ]
-        });
-        setRecommendations(result);
-      } catch (e) {
-        console.error("AI Recs failed", e);
-      } finally {
-        setLoading(false);
-      }
-    }
     fetchRecs();
   }, []);
 
@@ -38,11 +49,25 @@ export default function AIRecommendations() {
     );
   }
 
-  if (!recommendations || recommendations.recommendedProducts.length === 0) return null;
+  if (error || !recommendations || recommendations.recommendedProducts.length === 0) {
+    if (error) {
+      return (
+        <div className="py-12 text-center border border-dashed rounded-3xl bg-secondary/10">
+          <p className="text-muted-foreground mb-4">Recommendation engine is experiencing high demand.</p>
+          <Button variant="outline" size="sm" onClick={fetchRecs} className="gap-2">
+            <RefreshCw className="w-3 h-3" /> Try Again
+          </Button>
+        </div>
+      );
+    }
+    return null;
+  };
 
   const products = recommendations.recommendedProducts
     .map(rec => MOCK_PRODUCTS.find(p => p.id === rec.productId || p.name.includes(rec.productName)))
     .filter(Boolean);
+
+  if (products.length === 0) return null;
 
   return (
     <section className="py-12">
@@ -57,14 +82,21 @@ export default function AIRecommendations() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {products.slice(0, 4).map((product, idx) => (
-          <div key={product!.id} className="relative">
-            <ProductCard product={product!} />
-            <div className="mt-2 text-xs font-medium text-accent italic px-2">
-              " {recommendations.recommendedProducts[idx].reasonForRecommendation} "
+        {products.slice(0, 4).map((product, idx) => {
+          const recInfo = recommendations.recommendedProducts.find(r => 
+            r.productId === product!.id || product!.name.includes(r.productName)
+          );
+          return (
+            <div key={product!.id} className="relative">
+              <ProductCard product={product!} />
+              {recInfo && (
+                <div className="mt-2 text-xs font-medium text-accent italic px-2">
+                  " {recInfo.reasonForRecommendation} "
+                </div>
+              )}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
