@@ -33,33 +33,45 @@
     },
     {
       "id": "prod6",
-      "description": "Noise Cancelling Earbuds",
-      "imageUrl": "https://picsum.photos/seed/106/600/400",
-      "imageHint": "noise earbuds"
+      "description": "Designer Denim Jacket",
+      "imageUrl": "https://picsum.photos/seed/201/600/400",
+      "imageHint": "denim jacket"
     },
     {
       "id": "prod7",
-      "description": "Smart Home Hub",
-      "imageUrl": "https://picsum.photos/seed/107/600/400",
-      "imageHint": "home hub"
+      "description": "Modern Ceramic Vase",
+      "imageUrl": "https://picsum.photos/seed/202/600/400",
+      "imageHint": "ceramic vase"
     },
     {
       "id": "prod8",
-      "description": "Pro DSLR Camera",
-      "imageUrl": "https://picsum.photos/seed/108/600/400",
-      "imageHint": "dslr camera"
+      "description": "The Art of Coding (Book)",
+      "imageUrl": "https://picsum.photos/seed/203/600/400",
+      "imageHint": "programming book"
     },
     {
       "id": "prod9",
-      "description": "Gaming Mouse",
-      "imageUrl": "https://picsum.photos/seed/109/600/400",
-      "imageHint": "gaming mouse"
+      "description": "Organic Arabica Coffee",
+      "imageUrl": "https://picsum.photos/seed/204/600/400",
+      "imageHint": "coffee beans"
     },
     {
       "id": "prod10",
-      "description": "Portable SSD",
-      "imageUrl": "https://picsum.photos/seed/110/600/400",
-      "imageHint": "portable ssd"
+      "description": "Yoga & Fitness Mat",
+      "imageUrl": "https://picsum.photos/seed/205/600/400",
+      "imageHint": "yoga mat"
+    },
+    {
+      "id": "prod11",
+      "description": "Anti-Aging Skincare Serum",
+      "imageUrl": "https://picsum.photos/seed/206/600/400",
+      "imageHint": "skincare bottle"
+    },
+    {
+      "id": "prod12",
+      "description": "Professional Chef's Knife",
+      "imageUrl": "https://picsum.photos/seed/207/600/400",
+      "imageHint": "chef knife"
     }
   ]
 }
