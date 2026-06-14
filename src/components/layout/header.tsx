@@ -1,8 +1,7 @@
-
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Search, User, Menu, Bell, Heart, ChevronDown, Sparkles } from 'lucide-react';
+import { ShoppingCart, Search, User, Menu, Bell, Heart, ChevronDown, Sparkles, LayoutGrid } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useState, useEffect } from 'react';
@@ -58,75 +57,90 @@ export default function Header() {
   };
 
   return (
-    <header className={`sticky top-0 z-50 w-full transition-all duration-500 ${isScrolled ? 'bg-background/80 backdrop-blur-xl border-b border-white/5 shadow-2xl h-16' : 'bg-transparent h-24'}`}>
-      <div className="container mx-auto px-4 h-full flex items-center gap-4">
-        <div className="flex items-center gap-10">
+    <header className={`sticky top-0 z-50 w-full transition-all duration-500 ${isScrolled ? 'bg-background/80 backdrop-blur-xl border-b border-white/5 shadow-2xl h-20' : 'bg-transparent h-28'}`}>
+      <div className="container mx-auto px-4 h-full flex items-center gap-6">
+        <div className="flex items-center gap-12">
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative">
-              <div className="absolute inset-0 bg-primary/40 blur-lg rounded-xl scale-110 group-hover:scale-125 transition-transform" />
-              <div className="relative w-11 h-11 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center text-white font-headline font-bold text-2xl shadow-xl">
+              <div className="absolute inset-0 bg-primary/40 blur-xl rounded-2xl scale-110 group-hover:scale-150 transition-transform duration-700" />
+              <div className="relative w-12 h-12 bg-gradient-to-br from-primary to-accent rounded-2xl flex items-center justify-center text-white font-headline font-bold text-2xl shadow-2xl">
                 N
               </div>
             </div>
-            <span className="font-headline font-bold text-2xl hidden lg:block tracking-tighter">
+            <span className="font-headline font-bold text-3xl hidden lg:block tracking-tighter">
               Nex<span className="text-primary">Cart</span>
             </span>
           </Link>
 
-          <nav className="hidden xl:flex items-center gap-2">
+          <nav className="hidden xl:flex items-center gap-1">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="gap-2 font-medium hover:bg-white/5 transition-colors">
-                  Shop <ChevronDown className="w-4 h-4 opacity-50" />
+                <Button variant="ghost" className="gap-2 font-bold hover:bg-white/5 rounded-full px-5 transition-all">
+                  <LayoutGrid className="w-4 h-4 text-primary" /> Browse <ChevronDown className="w-4 h-4 opacity-30" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56 glass-card mt-2">
-                <DropdownMenuLabel>Departments</DropdownMenuLabel>
-                <DropdownMenuSeparator className="bg-white/10" />
-                <DropdownMenuItem asChild><Link href="/categories">Electronics</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link href="/categories">Fashion</Link></DropdownMenuItem>
-                <DropdownMenuItem asChild><Link href="/categories">Home Living</Link></DropdownMenuItem>
+              <DropdownMenuContent className="w-64 glass-card mt-4 rounded-3xl p-3 border-white/10">
+                <DropdownMenuLabel className="px-4 py-2 text-xs font-bold text-muted-foreground uppercase tracking-widest">Departments</DropdownMenuLabel>
+                <DropdownMenuSeparator className="bg-white/5 mx-2" />
+                <DropdownMenuItem className="rounded-2xl h-12 px-4 focus:bg-primary/20 focus:text-primary transition-colors cursor-pointer" asChild>
+                  <Link href="/categories">Electronics</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem className="rounded-2xl h-12 px-4 focus:bg-primary/20 focus:text-primary transition-colors cursor-pointer" asChild>
+                  <Link href="/categories">Fashion</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem className="rounded-2xl h-12 px-4 focus:bg-primary/20 focus:text-primary transition-colors cursor-pointer" asChild>
+                  <Link href="/categories">Home & Living</Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator className="bg-white/5 mx-2" />
+                <DropdownMenuItem className="rounded-2xl h-12 px-4 text-primary font-bold focus:bg-primary/20 cursor-pointer" asChild>
+                  <Link href="/deals">⚡ Flash Deals</Link>
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button variant="ghost" asChild className="font-medium hover:bg-white/5">
+            
+            <Button variant="ghost" asChild className="font-bold hover:bg-white/5 rounded-full px-5">
               <Link href="/deals">Exclusives</Link>
             </Button>
-            <Button variant="ghost" className="font-medium hover:bg-white/5 flex gap-2">
-              <Sparkles className="w-4 h-4 text-accent" /> AI Assistant
+            
+            <Button variant="ghost" className="font-bold hover:bg-white/5 rounded-full px-5 flex gap-2">
+              <Sparkles className="w-4 h-4 text-accent animate-pulse" /> AI Assistant
             </Button>
           </nav>
         </div>
 
-        <form onSubmit={handleSearch} className="flex-1 max-w-xl mx-auto relative group">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground transition-colors group-focus-within:text-primary" />
+        <form onSubmit={handleSearch} className="flex-1 max-w-2xl mx-auto relative group">
+          <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground transition-all group-focus-within:text-primary group-focus-within:scale-110" />
           <Input 
-            placeholder="Search nex-generation products..." 
-            className="pl-11 h-11 bg-white/5 border-white/10 rounded-2xl focus-visible:ring-2 focus-visible:ring-primary/40 w-full transition-all"
+            placeholder="Search our premium catalog..." 
+            className="pl-14 h-14 bg-white/5 border-white/10 rounded-3xl focus-visible:ring-2 focus-visible:ring-primary/40 w-full transition-all text-lg font-medium"
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
           />
+          <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
+            <kbd className="hidden sm:inline-flex h-8 select-none items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-2.5 font-mono text-[10px] font-medium opacity-100">
+              <span className="text-xs">⌘</span>K
+            </kbd>
+          </div>
         </form>
 
-        <div className="flex items-center gap-4">
-          <div className="hidden sm:flex items-center gap-2">
-            <Button variant="ghost" size="icon" asChild className="relative hover:bg-white/5">
-              <Link href="/wishlist">
-                <Heart className="w-5 h-5" />
-                {wishlistCount > 0 && (
-                  <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] text-white">
-                    {wishlistCount}
-                  </span>
-                )}
-              </Link>
-            </Button>
-          </div>
+        <div className="flex items-center gap-3">
+          <Button variant="ghost" size="icon" asChild className="relative hover:bg-white/5 rounded-2xl w-12 h-12">
+            <Link href="/wishlist">
+              <Heart className="w-6 h-6" />
+              {wishlistCount > 0 && (
+                <span className="absolute top-1 right-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white shadow-lg">
+                  {wishlistCount}
+                </span>
+              )}
+            </Link>
+          </Button>
 
-          <Button variant="default" className="relative gap-2 bg-primary hover:bg-primary/90 px-6 h-11 rounded-2xl shadow-lg shadow-primary/20" asChild>
+          <Button variant="default" className="relative gap-3 bg-primary hover:bg-primary/90 px-8 h-14 rounded-2xl shadow-2xl shadow-primary/40 border-t border-white/20" asChild>
             <Link href="/cart">
-              <ShoppingCart className="w-5 h-5" />
-              <span className="hidden md:inline font-bold">Cart</span>
+              <ShoppingCart className="w-6 h-6" />
+              <span className="hidden md:inline font-bold text-lg">Cart</span>
               {cartCount > 0 && (
-                <Badge className="absolute -top-2 -right-2 h-6 w-6 flex items-center justify-center rounded-full bg-accent border-2 border-background p-0 text-[10px] font-bold" variant="default">
+                <Badge className="absolute -top-3 -right-3 h-8 w-8 flex items-center justify-center rounded-full bg-accent border-4 border-background p-0 text-xs font-bold" variant="default">
                   {cartCount}
                 </Badge>
               )}
@@ -135,16 +149,26 @@ export default function Header() {
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="rounded-full bg-white/5 border border-white/10">
-                <User className="w-5 h-5" />
+              <Button variant="ghost" size="icon" className="rounded-2xl bg-white/5 border border-white/10 w-12 h-12 hover:bg-white/10 transition-all">
+                <User className="w-6 h-6" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56 glass-card mt-2">
-              <DropdownMenuLabel>My Account</DropdownMenuLabel>
-              <DropdownMenuSeparator className="bg-white/10" />
-              <DropdownMenuItem asChild><Link href="/login">Sign In</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/dashboard">Dashboard</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/orders">Orders</Link></DropdownMenuItem>
+            <DropdownMenuContent align="end" className="w-64 glass-card mt-4 rounded-3xl p-3 border-white/10">
+              <DropdownMenuLabel className="px-4 py-2">Account Management</DropdownMenuLabel>
+              <DropdownMenuSeparator className="bg-white/5 mx-2" />
+              <DropdownMenuItem className="rounded-2xl h-12 px-4 focus:bg-primary/20 cursor-pointer" asChild>
+                <Link href="/login">Sign In</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem className="rounded-2xl h-12 px-4 focus:bg-primary/20 cursor-pointer" asChild>
+                <Link href="/dashboard">Dashboard</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem className="rounded-2xl h-12 px-4 focus:bg-primary/20 cursor-pointer" asChild>
+                <Link href="/orders">Order History</Link>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator className="bg-white/5 mx-2" />
+              <DropdownMenuItem className="rounded-2xl h-12 px-4 text-destructive focus:bg-destructive/20 cursor-pointer">
+                Logout
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
