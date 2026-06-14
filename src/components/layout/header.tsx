@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Search, User, ChevronDown, Sparkles, LayoutGrid, Heart, MapPin, Globe, Bell } from 'lucide-react';
+import { ShoppingCart, Search, User, MapPin, Menu, ChevronDown, Bell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useState, useEffect } from 'react';
@@ -18,36 +18,21 @@ import {
 
 export default function Header() {
   const [cartCount, setCartCount] = useState(0);
-  const [wishlistCount, setWishlistCount] = useState(0);
   const [searchValue, setSearchValue] = useState('');
-  const [isScrolled, setIsScrolled] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    
     const updateCounts = () => {
       const savedCart = localStorage.getItem('charthub_cart');
-      const savedWishlist = localStorage.getItem('charthub_wishlist');
       if (savedCart) {
         const items = JSON.parse(savedCart);
         setCartCount(items.reduce((acc: number, item: any) => acc + item.quantity, 0));
-      }
-      if (savedWishlist) {
-        const items = JSON.parse(savedWishlist);
-        setWishlistCount(items.length);
       }
     };
     
     updateCounts();
     window.addEventListener('cart-updated', updateCounts);
-    window.addEventListener('wishlist-updated', updateCounts);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('cart-updated', updateCounts);
-      window.removeEventListener('wishlist-updated', updateCounts);
-    }
+    return () => window.removeEventListener('cart-updated', updateCounts);
   }, []);
 
   const handleSearch = (e: React.FormEvent) => {
@@ -57,81 +42,106 @@ export default function Header() {
   };
 
   return (
-    <header className={`sticky top-0 z-50 w-full transition-all duration-300 ${isScrolled ? 'bg-background/80 backdrop-blur-xl border-b border-white/5 shadow-md h-20' : 'bg-background h-24'}`}>
-      <div className="container mx-auto px-4 h-full flex items-center gap-6">
-        <Link href="/" className="flex items-center gap-2 group shrink-0">
-          <div className="relative">
-            <div className="relative w-10 h-10 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center text-white font-headline font-bold text-xl">
-              N
-            </div>
+    <header className="w-full z-50">
+      {/* Top Main Bar */}
+      <div className="amazon-header h-16 flex items-center gap-4 px-4">
+        <Link href="/" className="flex items-center gap-1 group shrink-0 py-1 border border-transparent hover:border-white p-1 rounded-sm">
+          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-[#131921] font-headline font-bold text-xl">
+            N
           </div>
-          <span className="font-headline font-bold text-2xl tracking-tighter">Nex<span className="text-primary">Cart</span></span>
+          <span className="font-headline font-bold text-2xl tracking-tighter text-white">NexCart</span>
         </Link>
 
-        <div className="hidden lg:flex items-center gap-4 text-xs font-medium text-muted-foreground mr-4">
-          <div className="flex items-center gap-1.5 cursor-pointer hover:text-primary transition-colors">
-            <MapPin className="w-3.5 h-3.5" /> <span>Deliver to New York</span>
-          </div>
-          <div className="flex items-center gap-1.5 cursor-pointer hover:text-primary transition-colors">
-            <Globe className="w-3.5 h-3.5" /> <span>EN/USD</span>
+        <div className="hidden lg:flex flex-col text-white px-2 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer">
+          <span className="text-[11px] text-gray-400 leading-none pl-4">Deliver to</span>
+          <div className="flex items-center gap-1 font-bold text-sm">
+            <MapPin className="w-4 h-4" /> <span>New York 10001</span>
           </div>
         </div>
 
-        <form onSubmit={handleSearch} className="flex-1 max-w-xl mx-auto relative group">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input 
-            placeholder="Search products, brands and more..." 
-            className="pl-12 h-11 bg-secondary/50 border-none rounded-full w-full"
-            value={searchValue}
-            onChange={(e) => setSearchValue(e.target.value)}
-          />
+        <form onSubmit={handleSearch} className="flex-1 flex max-w-4xl h-10 ml-2">
+          <div className="flex-1 flex items-center bg-white rounded-l-md overflow-hidden">
+             <div className="hidden md:flex items-center px-3 bg-gray-100 border-r text-xs text-gray-600 cursor-pointer h-full hover:bg-gray-200">
+               All <ChevronDown className="ml-1 w-3 h-3" />
+             </div>
+             <Input 
+                placeholder="Search NexCart" 
+                className="flex-1 border-none focus-visible:ring-0 text-gray-900 h-full placeholder:text-gray-500"
+                value={searchValue}
+                onChange={(e) => setSearchValue(e.target.value)}
+              />
+          </div>
+          <Button type="submit" className="search-button hover:search-button rounded-l-none rounded-r-md h-10 w-12 flex items-center justify-center p-0">
+            <Search className="w-6 h-6 text-[#131921]" />
+          </Button>
         </form>
 
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" asChild className="relative rounded-full">
-            <Link href="/wishlist">
-              <Heart className="w-5 h-5" />
-              {wishlistCount > 0 && (
-                <span className="absolute top-1 right-1 h-4 w-4 bg-primary text-[10px] text-white rounded-full flex items-center justify-center">
-                  {wishlistCount}
-                </span>
-              )}
-            </Link>
-          </Button>
-
-          <Button variant="ghost" size="icon" asChild className="relative rounded-full">
-            <Link href="/cart">
-              <ShoppingCart className="w-5 h-5" />
-              {cartCount > 0 && (
-                <span className="absolute top-1 right-1 h-4 w-4 bg-accent text-[10px] text-white rounded-full flex items-center justify-center">
-                  {cartCount}
-                </span>
-              )}
-            </Link>
-          </Button>
-
-          <Button variant="ghost" size="icon" className="rounded-full">
-            <Bell className="w-5 h-5" />
-          </Button>
+        <div className="flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-1 px-2 py-1 border border-transparent hover:border-white rounded-sm text-white cursor-pointer">
+            <span className="text-xs font-bold">EN</span>
+            <ChevronDown className="w-3 h-3 text-gray-400" />
+          </div>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="rounded-full">
-                <User className="w-5 h-5" />
-              </Button>
+              <div className="flex flex-col text-white px-2 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer">
+                <span className="text-[11px] leading-none">Hello, sign in</span>
+                <div className="flex items-center font-bold text-sm">
+                  Account & Lists <ChevronDown className="ml-1 w-3 h-3 text-gray-400" />
+                </div>
+              </div>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56 rounded-2xl p-2">
-              <DropdownMenuLabel>Account</DropdownMenuLabel>
+            <DropdownMenuContent align="end" className="w-64 rounded-md p-4 mt-2">
+              <div className="text-center mb-4">
+                <Button className="w-full bg-primary hover:bg-primary/90 text-[#131921] font-bold h-9 mb-2" asChild>
+                  <Link href="/login">Sign in</Link>
+                </Button>
+                <p className="text-[11px]">New customer? <Link href="/register" className="text-blue-600 hover:text-orange-600 hover:underline">Start here.</Link></p>
+              </div>
               <DropdownMenuSeparator />
-              <DropdownMenuItem asChild><Link href="/login">Sign In</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/dashboard">Dashboard</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/dashboard/seller">Seller Portal</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/dashboard/admin">Admin Command</Link></DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem className="text-destructive">Logout</DropdownMenuItem>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-1">
+                  <h4 className="font-bold text-sm">Your Lists</h4>
+                  <Link href="/wishlist" className="block text-xs hover:text-orange-600 hover:underline">Wishlist</Link>
+                </div>
+                <div className="space-y-1">
+                  <h4 className="font-bold text-sm">Your Account</h4>
+                  <Link href="/dashboard" className="block text-xs hover:text-orange-600 hover:underline">Account</Link>
+                  <Link href="/orders" className="block text-xs hover:text-orange-600 hover:underline">Orders</Link>
+                  <Link href="/dashboard/seller" className="block text-xs hover:text-orange-600 hover:underline">Seller Center</Link>
+                </div>
+              </div>
             </DropdownMenuContent>
           </DropdownMenu>
+
+          <Link href="/orders" className="hidden lg:flex flex-col text-white px-2 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer">
+            <span className="text-[11px] leading-none">Returns</span>
+            <span className="font-bold text-sm">& Orders</span>
+          </Link>
+
+          <Link href="/cart" className="flex items-end gap-1 px-2 py-1 border border-transparent hover:border-white rounded-sm text-white cursor-pointer relative h-12">
+            <div className="relative">
+              <ShoppingCart className="w-9 h-9" />
+              <span className="absolute -top-1 left-1/2 -translate-x-1/2 font-bold text-primary text-base">
+                {cartCount}
+              </span>
+            </div>
+            <span className="font-bold text-sm mb-1 hidden md:inline">Cart</span>
+          </Link>
         </div>
+      </div>
+
+      {/* Sub-header Bar */}
+      <div className="amazon-sub-header h-10 flex items-center px-4 gap-4 text-white text-sm font-medium overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1 px-2 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">
+          <Menu className="w-5 h-5" /> <span>All</span>
+        </div>
+        <Link href="/deals" className="px-2 py-1 border border-transparent hover:border-white rounded-sm whitespace-nowrap">Today's Deals</Link>
+        <Link href="/categories" className="px-2 py-1 border border-transparent hover:border-white rounded-sm whitespace-nowrap">Categories</Link>
+        <span className="px-2 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">Customer Service</span>
+        <span className="px-2 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">Registry</span>
+        <span className="px-2 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">Gift Cards</span>
+        <span className="px-2 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">Sell</span>
       </div>
     </header>
   );
