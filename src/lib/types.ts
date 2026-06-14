@@ -16,6 +16,8 @@ export interface Product {
   specifications: Record<string, string>;
   soldBy?: string;
   shipsFrom?: string;
+  coinReward?: number; // Flipkart style SuperCoins
+  resellCommission?: number; // Meesho style Resell commission
 }
 
 export interface Review {
@@ -37,6 +39,7 @@ export interface User {
   email: string | null;
   role: 'customer' | 'seller' | 'admin';
   avatar?: string;
+  nexCoins?: number;
 }
 
 export interface Order {

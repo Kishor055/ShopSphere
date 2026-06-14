@@ -3,7 +3,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Star, StarHalf, Repeat, ShoppingCart } from 'lucide-react';
+import { Star, StarHalf, Repeat, ShoppingCart, Coins, Share2 } from 'lucide-react';
 import { Product } from '@/lib/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -89,6 +89,14 @@ export default function ProductCard({ product }: ProductCardProps) {
             </Badge>
           )}
 
+          {/* Flipkart Style Coin Indicator */}
+          {product.coinReward && (
+            <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm p-1.5 rounded-full flex items-center gap-1 shadow-sm border border-primary/20">
+              <Coins className="w-3 h-3 text-primary" />
+              <span className="text-[10px] font-bold">+{product.coinReward}</span>
+            </div>
+          )}
+
           {/* Quick Actions Hover Overlay */}
           <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
             <Button 
@@ -143,6 +151,17 @@ export default function ProductCard({ product }: ProductCardProps) {
               <p className="text-xs text-gray-500">
                 List: <span className="line-through">${product.price.toFixed(2)}</span>
               </p>
+            )}
+            
+            {/* Meesho Style Share & Earn Indicator */}
+            {product.resellCommission && (
+              <div className="mt-2 p-1.5 bg-emerald-50 rounded-lg border border-emerald-100 flex items-center justify-between">
+                <div className="flex items-center gap-1">
+                   <Share2 className="w-3 h-3 text-emerald-600" />
+                   <span className="text-[10px] font-bold text-emerald-700">Resell & Earn</span>
+                </div>
+                <span className="text-[10px] font-bold text-emerald-700">${product.resellCommission}</span>
+              </div>
             )}
             
             {/* Prime / Delivery info */}

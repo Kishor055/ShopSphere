@@ -7,7 +7,7 @@ import { MOCK_PRODUCTS, MOCK_REVIEWS } from '@/lib/mock-data';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Star, Truck, ShoppingCart, ArrowLeft, ImageOff, Heart, Share2, Check, Sparkles, Loader2, Info, MapPin, ShieldCheck, RefreshCcw } from 'lucide-react';
+import { Star, Truck, ShoppingCart, ArrowLeft, ImageOff, Heart, Share2, Check, Sparkles, Loader2, Info, MapPin, ShieldCheck, Coins, Zap } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { aiProductDescriptionGeneration } from '@/ai/flows/ai-product-description-generation';
@@ -95,6 +95,13 @@ export default function ProductDetail() {
     window.dispatchEvent(new Event('wishlist-updated'));
   };
 
+  const handleShareToEarn = () => {
+    toast({
+      title: "Shared Successfully!",
+      description: `Referral link for ${product.name} copied to clipboard. Earn $${product.resellCommission || 5} when a friend buys.`,
+    });
+  };
+
   const imageHint = PlaceHolderImages.find(img => img.id === product.id)?.imageHint || 'product enterprise';
 
   return (
@@ -102,6 +109,7 @@ export default function ProductDetail() {
       <Header />
       
       <main className="max-w-[1500px] mx-auto px-4 py-8">
+        {/* Breadcrumbs */}
         <div className="flex items-center gap-2 text-xs text-gray-500 mb-6">
           <Link href={`/?category=${product.category}`} className="hover:underline">{product.category}</Link>
           <span>›</span>
@@ -136,7 +144,19 @@ export default function ProductDetail() {
                   <Heart className={`w-5 h-5 ${isInWishlist ? 'fill-current' : ''}`} />
                 </Button>
               </div>
-              <p className="text-center text-[10px] text-gray-400">Roll over image to zoom in</p>
+              
+              {/* Meesho Style Social Sharing */}
+              <div className="bg-emerald-50 border border-emerald-100 p-4 rounded-xl flex items-center justify-between">
+                <div>
+                  <h4 className="font-bold text-sm text-emerald-800 flex items-center gap-2">
+                    <Share2 className="w-4 h-4" /> Share & Earn
+                  </h4>
+                  <p className="text-[10px] text-emerald-600">Earn up to ${product.resellCommission || 10} for every referral purchase.</p>
+                </div>
+                <Button onClick={handleShareToEarn} className="bg-emerald-600 hover:bg-emerald-700 h-9 rounded-full px-4 text-xs font-bold gap-2">
+                   Copy Link
+                </Button>
+              </div>
             </div>
           </div>
 
@@ -155,6 +175,19 @@ export default function ProductDetail() {
               </div>
               <span className="text-sm text-[#007185] ml-2">{product.reviewsCount.toLocaleString()} ratings</span>
             </div>
+
+            {/* Loyalty Points Section - Flipkart Style */}
+            {product.coinReward && (
+              <div className="mb-6 flex items-center gap-3 p-3 bg-amber-50 rounded-xl border border-amber-200">
+                <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white shadow-sm">
+                  <Coins className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-amber-800">NexCoins Benefit</p>
+                  <p className="text-[10px] text-amber-600">Earn <b>{product.coinReward} NexCoins</b> on this purchase. 10 Coins = $1 discount.</p>
+                </div>
+              </div>
+            )}
 
             <div className="space-y-4 mb-6">
               <div className="flex items-baseline gap-2">
@@ -175,7 +208,7 @@ export default function ProductDetail() {
             <div className="bg-blue-50/50 p-4 rounded-md border border-blue-100 mb-6 flex items-start gap-3">
               <Sparkles className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">AI Summary</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">AI Insights</p>
                 <p className="text-sm italic text-blue-900">
                   {enhancedDesc || "Scanning product features for premium insights..."}
                 </p>
@@ -204,6 +237,13 @@ export default function ProductDetail() {
                    <span className="text-sm mt-1">{( (product.discountPrice || product.price) % 1 ).toFixed(2).split('.')[1]}</span>
                 </div>
 
+                {/* Flash Sale Countdown UI */}
+                {product.onSale && (
+                  <div className="flex items-center gap-2 text-xs font-bold text-red-600 bg-red-50 p-2 rounded-lg">
+                    <Zap className="w-4 h-4 animate-bounce" /> Deal ends in: 04:22:18
+                  </div>
+                )}
+
                 <p className="text-sm text-gray-800">
                   <span className="text-[#007185] hover:underline cursor-pointer">FREE delivery</span> <b>Tomorrow</b>. Order within <span className="text-emerald-700">12 hrs 14 mins</span>
                 </p>
@@ -217,10 +257,10 @@ export default function ProductDetail() {
                 </div>
 
                 <div className="space-y-2 pt-2">
-                  <Button onClick={addToCart} className="w-full bg-[#ffd814] hover:bg-[#f7ca00] text-black border-none rounded-full h-9 shadow-sm">
+                  <Button onClick={addToCart} className="w-full bg-[#ffd814] hover:bg-[#f7ca00] text-black border-none rounded-full h-9 shadow-sm font-bold">
                     Add to Cart
                   </Button>
-                  <Button onClick={buyNow} className="w-full bg-[#ffa41c] hover:bg-[#fa8900] text-black border-none rounded-full h-9 shadow-sm">
+                  <Button onClick={buyNow} className="w-full bg-[#ffa41c] hover:bg-[#fa8900] text-black border-none rounded-full h-9 shadow-sm font-bold">
                     Buy Now
                   </Button>
                 </div>
@@ -281,12 +321,6 @@ export default function ProductDetail() {
                   <span className="w-8 text-gray-500">{star === 5 ? '80%' : star === 4 ? '15%' : '2%'}</span>
                 </div>
               ))}
-            </div>
-            
-            <div className="mt-8 border-y py-6">
-              <h4 className="font-bold text-base mb-2">Review this product</h4>
-              <p className="text-sm mb-4 text-gray-700">Share your thoughts with other customers</p>
-              <Button variant="outline" className="w-full rounded-md shadow-sm text-xs font-bold h-8">Write a customer review</Button>
             </div>
           </div>
 
