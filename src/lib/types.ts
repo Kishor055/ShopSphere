@@ -8,10 +8,21 @@ export interface Product {
   brand: string;
   image: string;
   rating: number;
-  reviews: number;
+  reviewsCount: number;
   features: string[];
   onSale?: boolean;
   discountPrice?: number;
+  stock: number;
+  specifications: Record<string, string>;
+}
+
+export interface Review {
+  id: string;
+  productId: string;
+  userName: string;
+  rating: number;
+  comment: string;
+  date: string;
 }
 
 export interface CartItem extends Product {
@@ -23,6 +34,7 @@ export interface User {
   name: string;
   email: string;
   role: 'user' | 'admin';
+  avatar?: string;
 }
 
 export interface Order {
@@ -30,6 +42,12 @@ export interface Order {
   userId: string;
   items: CartItem[];
   total: number;
-  status: 'pending' | 'shipped' | 'delivered';
+  status: 'Pending' | 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled';
   createdAt: string;
+  paymentMethod: string;
+  shippingAddress: {
+    street: string;
+    city: string;
+    zip: string;
+  };
 }
