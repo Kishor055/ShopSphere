@@ -2,124 +2,124 @@
 {
   "placeholderImages": [
     {
-      "id": "prod1",
-      "description": "Premium Wireless Headphones",
-      "imageUrl": "https://picsum.photos/seed/101/600/400",
-      "imageHint": "wireless headphones"
+      "id": "iphone-15-pro",
+      "description": "iPhone 15 Pro Max - Titanium Blue",
+      "imageUrl": "https://picsum.photos/seed/iphone15/600/400",
+      "imageHint": "iphone 15 pro"
     },
     {
-      "id": "prod2",
-      "description": "Minimalist Smart Watch",
-      "imageUrl": "https://picsum.photos/seed/102/600/400",
-      "imageHint": "smart watch"
+      "id": "sony-wh1000xm5",
+      "description": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones",
+      "imageUrl": "https://picsum.photos/seed/sony-xm5/600/400",
+      "imageHint": "sony headphones"
     },
     {
-      "id": "prod3",
-      "description": "Ergonomic Mechanical Keyboard",
-      "imageUrl": "https://picsum.photos/seed/103/600/400",
-      "imageHint": "mechanical keyboard"
+      "id": "macbook-m3-pro",
+      "description": "MacBook Pro 14-inch M3 Pro Chip",
+      "imageUrl": "https://picsum.photos/seed/macbook-m3/600/400",
+      "imageHint": "macbook pro laptop"
     },
     {
-      "id": "prod4",
-      "description": "Professional Web Camera",
-      "imageUrl": "https://picsum.photos/seed/104/600/400",
-      "imageHint": "web camera"
+      "id": "samsung-s24-ultra",
+      "description": "Samsung Galaxy S24 Ultra AI Smartphone",
+      "imageUrl": "https://picsum.photos/seed/s24u/600/400",
+      "imageHint": "samsung galaxy phone"
     },
     {
-      "id": "prod5",
-      "description": "Ultra-Slim Business Laptop",
-      "imageUrl": "https://picsum.photos/seed/105/600/400",
-      "imageHint": "slim laptop"
+      "id": "dyson-v15",
+      "description": "Dyson V15 Detect Cordless Vacuum",
+      "imageUrl": "https://picsum.photos/seed/dyson/600/400",
+      "imageHint": "cordless vacuum"
     },
     {
-      "id": "prod6",
-      "description": "High-Performance Sneakers",
-      "imageUrl": "https://picsum.photos/seed/106/600/400",
-      "imageHint": "running shoes"
+      "id": "nintendo-switch",
+      "description": "Nintendo Switch OLED Model",
+      "imageUrl": "https://picsum.photos/seed/switch/600/400",
+      "imageHint": "nintendo switch console"
     },
     {
-      "id": "prod7",
-      "description": "Flagship Smartphone",
-      "imageUrl": "https://picsum.photos/seed/107/600/400",
-      "imageHint": "smartphone mobile"
+      "id": "kindle-pw",
+      "description": "Kindle Paperwhite 16GB",
+      "imageUrl": "https://picsum.photos/seed/kindle/600/400",
+      "imageHint": "kindle e-reader"
     },
     {
-      "id": "prod8",
-      "description": "Automatic Espresso Machine",
-      "imageUrl": "https://picsum.photos/seed/108/600/400",
+      "id": "instant-pot",
+      "description": "Instant Pot Duo Plus 9-in-1",
+      "imageUrl": "https://picsum.photos/seed/instantpot/600/400",
+      "imageHint": "pressure cooker"
+    },
+    {
+      "id": "nike-air-max",
+      "description": "Nike Air Max 270 Lifestyle Shoes",
+      "imageUrl": "https://picsum.photos/seed/nike/600/400",
+      "imageHint": "nike sneakers"
+    },
+    {
+      "id": "levis-511",
+      "description": "Levi's Men's 511 Slim Fit Jeans",
+      "imageUrl": "https://picsum.photos/seed/levis/600/400",
+      "imageHint": "levis jeans"
+    },
+    {
+      "id": "hp-book-set",
+      "description": "Harry Potter Paperback Box Set (Books 1-7)",
+      "imageUrl": "https://picsum.photos/seed/hpbooks/600/400",
+      "imageHint": "harry potter books"
+    },
+    {
+      "id": "lg-oled-c3",
+      "description": "LG C3 Series 65-Inch OLED 4K Smart TV",
+      "imageUrl": "https://picsum.photos/seed/lgtv/600/400",
+      "imageHint": "oled tv"
+    },
+    {
+      "id": "airpods-pro-2",
+      "description": "Apple AirPods Pro (2nd Generation)",
+      "imageUrl": "https://picsum.photos/seed/airpods/600/400",
+      "imageHint": "airpods pro"
+    },
+    {
+      "id": "nespresso-vertuo",
+      "description": "Nespresso Vertuo Next Coffee Machine",
+      "imageUrl": "https://picsum.photos/seed/nespresso/600/400",
       "imageHint": "coffee machine"
     },
     {
-      "id": "prod9",
-      "description": "Classic Denim Jacket",
-      "imageUrl": "https://picsum.photos/seed/109/600/400",
-      "imageHint": "denim jacket"
+      "id": "yeti-rambler",
+      "description": "YETI Rambler 30 oz Tumbler",
+      "imageUrl": "https://picsum.photos/seed/yeti/600/400",
+      "imageHint": "yeti tumbler"
     },
     {
-      "id": "prod10",
-      "description": "Eco-Friendly Yoga Mat",
-      "imageUrl": "https://picsum.photos/seed/110/600/400",
-      "imageHint": "yoga mat"
+      "id": "stanley-quencher",
+      "description": "Stanley Quencher H2.0 FlowState Tumbler",
+      "imageUrl": "https://picsum.photos/seed/stanley/600/400",
+      "imageHint": "stanley cup"
     },
     {
-      "id": "prod11",
-      "description": "Premium Skincare Set",
-      "imageUrl": "https://picsum.photos/seed/111/600/400",
-      "imageHint": "skincare cosmetics"
+      "id": "rayban-classic",
+      "description": "Ray-Ban Classic Wayfarer Sunglasses",
+      "imageUrl": "https://picsum.photos/seed/rayban/600/400",
+      "imageHint": "rayban sunglasses"
     },
     {
-      "id": "prod12",
-      "description": "Chef's Damascus Knife",
-      "imageUrl": "https://picsum.photos/seed/112/600/400",
-      "imageHint": "chef knife"
+      "id": "lego-millennium",
+      "description": "LEGO Star Wars Millennium Falcon",
+      "imageUrl": "https://picsum.photos/seed/lego/600/400",
+      "imageHint": "lego star wars"
     },
     {
-      "id": "prod13",
-      "description": "Next-Gen Gaming Console",
-      "imageUrl": "https://picsum.photos/seed/113/600/400",
-      "imageHint": "gaming console"
+      "id": "fitbit-charge-6",
+      "description": "Fitbit Charge 6 Fitness Tracker",
+      "imageUrl": "https://picsum.photos/seed/fitbit/600/400",
+      "imageHint": "fitness tracker"
     },
     {
-      "id": "prod14",
-      "description": "Cinema Mirrorless Camera",
-      "imageUrl": "https://picsum.photos/seed/114/600/400",
-      "imageHint": "professional camera"
-    },
-    {
-      "id": "prod15",
-      "description": "Waterproof Travel Backpack",
-      "imageUrl": "https://picsum.photos/seed/115/600/400",
-      "imageHint": "travel backpack"
-    },
-    {
-      "id": "prod16",
-      "description": "Smart LED Desk Lamp",
-      "imageUrl": "https://picsum.photos/seed/116/600/400",
-      "imageHint": "desk lamp"
-    },
-    {
-      "id": "prod17",
-      "description": "AI Programming Masterclass",
-      "imageUrl": "https://picsum.photos/seed/117/600/400",
-      "imageHint": "coding book"
-    },
-    {
-      "id": "prod18",
-      "description": "Adjustable Dumbbell Set",
-      "imageUrl": "https://picsum.photos/seed/118/600/400",
-      "imageHint": "dumbbells weights"
-    },
-    {
-      "id": "prod19",
-      "description": "Luxury Matcha Tea Set",
-      "imageUrl": "https://picsum.photos/seed/119/600/400",
-      "imageHint": "matcha tea"
-    },
-    {
-      "id": "prod20",
-      "description": "Classic Aviator Sunglasses",
-      "imageUrl": "https://picsum.photos/seed/120/600/400",
-      "imageHint": "aviator sunglasses"
+      "id": "bose-soundbar",
+      "description": "Bose Smart Soundbar 900",
+      "imageUrl": "https://picsum.photos/seed/bose/600/400",
+      "imageHint": "bose soundbar"
     }
   ]
 }
