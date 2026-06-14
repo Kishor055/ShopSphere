@@ -1,6 +1,8 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import RealTimeSocialProof from '@/components/ai/real-time-social-proof';
+import ShoppingAssistant from '@/components/ai/shopping-assistant';
 
 export const metadata: Metadata = {
   title: 'NexCart | Enterprise AI-Powered E-Commerce',
@@ -22,6 +24,8 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background text-foreground min-h-screen">
         {children}
+        <ShoppingAssistant />
+        <RealTimeSocialProof />
         <Toaster />
       </body>
     </html>

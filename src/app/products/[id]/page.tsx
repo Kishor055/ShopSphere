@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useParams, useRouter } from 'next/navigation';
@@ -7,7 +6,7 @@ import { MOCK_PRODUCTS, MOCK_REVIEWS } from '@/lib/mock-data';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Star, Truck, ShoppingCart, ArrowLeft, ImageOff, Heart, Share2, Check, Sparkles, Loader2, Info, MapPin, ShieldCheck, Coins, Zap } from 'lucide-react';
+import { Star, Truck, ShoppingCart, ArrowLeft, ImageOff, Heart, Share2, Check, Sparkles, Loader2, Info, MapPin, ShieldCheck, Coins, Zap, Users, Timer, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { aiProductDescriptionGeneration } from '@/ai/flows/ai-product-description-generation';
@@ -30,10 +29,14 @@ export default function ProductDetail() {
   const [analysis, setAnalysis] = useState<ReviewAnalysisOutput | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
   const [isInWishlist, setIsInWishlist] = useState(false);
+  const [viewers, setViewers] = useState(0);
   const { toast } = useToast();
 
   useEffect(() => {
     if (product) {
+      // Real-time viewer simulation
+      setViewers(Math.floor(Math.random() * 50) + 12);
+      
       const saved = localStorage.getItem('charthub_wishlist');
       const wishlist = saved ? JSON.parse(saved) : [];
       setIsInWishlist(wishlist.some((i: any) => i.id === product.id));
@@ -60,6 +63,12 @@ export default function ProductDetail() {
         }
       }
       fetchData();
+
+      // Dynamic viewer update
+      const interval = setInterval(() => {
+        setViewers(prev => Math.max(5, prev + (Math.random() > 0.5 ? 1 : -1)));
+      }, 5000);
+      return () => clearInterval(interval);
     }
   }, [id, product]);
 
@@ -109,6 +118,24 @@ export default function ProductDetail() {
       <Header />
       
       <main className="max-w-[1500px] mx-auto px-4 py-8">
+        {/* Real-Time Status Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 bg-gray-50 p-4 rounded-2xl border border-gray-100">
+           <div className="flex items-center gap-6">
+              <div className="flex items-center gap-2 text-xs font-bold text-gray-500">
+                <Users className="w-4 h-4 text-primary animate-pulse" />
+                <span>{viewers} people viewing this right now</span>
+              </div>
+              <div className="hidden md:flex items-center gap-2 text-xs font-bold text-emerald-600">
+                <TrendingUp className="w-4 h-4" />
+                <span>High Demand: 42 orders in last 24h</span>
+              </div>
+           </div>
+           <div className="flex items-center gap-2 text-[10px] uppercase font-bold tracking-widest text-primary">
+              <Timer className="w-3.5 h-3.5" />
+              Next Delivery: Tomorrow by 10 AM
+           </div>
+        </div>
+
         {/* Breadcrumbs */}
         <div className="flex items-center gap-2 text-xs text-gray-500 mb-6">
           <Link href={`/?category=${product.category}`} className="hover:underline">{product.category}</Link>
@@ -116,17 +143,17 @@ export default function ProductDetail() {
           <span className="font-bold text-gray-800">{product.brand}</span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Gallery Column */}
           <div className="lg:col-span-5">
-            <div className="sticky top-24">
-              <div className="relative aspect-square border rounded-md overflow-hidden bg-white mb-4 group">
+            <div className="sticky top-28">
+              <div className="relative aspect-square border rounded-3xl overflow-hidden bg-white mb-6 group shadow-sm">
                 {product.image ? (
                   <Image
                     src={product.image}
                     alt={product.name}
                     fill
-                    className="object-contain p-8 transition-transform duration-500 group-hover:scale-110"
+                    className="object-contain p-12 transition-transform duration-700 group-hover:scale-110"
                     priority
                     data-ai-hint={imageHint}
                   />
@@ -135,93 +162,119 @@ export default function ProductDetail() {
                     <ImageOff className="w-16 h-16 text-gray-300" />
                   </div>
                 )}
-                <Button 
-                  variant="outline" 
-                  size="icon" 
-                  onClick={toggleWishlist}
-                  className={`absolute top-4 right-4 rounded-full shadow-sm z-10 ${isInWishlist ? 'text-red-500 bg-red-50' : 'bg-white'}`}
-                >
-                  <Heart className={`w-5 h-5 ${isInWishlist ? 'fill-current' : ''}`} />
-                </Button>
+                <div className="absolute top-6 right-6 flex flex-col gap-3">
+                  <Button 
+                    variant="secondary" 
+                    size="icon" 
+                    onClick={toggleWishlist}
+                    className={`rounded-full shadow-2xl transition-all ${isInWishlist ? 'text-red-500 bg-red-50' : 'bg-white/80 backdrop-blur-md'}`}
+                  >
+                    <Heart className={`w-5 h-5 ${isInWishlist ? 'fill-current' : ''}`} />
+                  </Button>
+                  <Button variant="secondary" size="icon" className="rounded-full shadow-2xl bg-white/80 backdrop-blur-md">
+                    <Share2 className="w-5 h-5" />
+                  </Button>
+                </div>
               </div>
               
-              {/* Meesho Style Social Sharing */}
-              <div className="bg-emerald-50 border border-emerald-100 p-4 rounded-xl flex items-center justify-between">
-                <div>
-                  <h4 className="font-bold text-sm text-emerald-800 flex items-center gap-2">
-                    <Share2 className="w-4 h-4" /> Share & Earn
-                  </h4>
-                  <p className="text-[10px] text-emerald-600">Earn up to ${product.resellCommission || 10} for every referral purchase.</p>
+              {/* Reseller Social Proof Card */}
+              <Card className="bg-gradient-to-br from-emerald-50 to-white border-emerald-100 p-6 rounded-3xl shadow-sm">
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <h4 className="font-bold text-emerald-800">Reseller Opportunity</h4>
+                    <p className="text-xs text-emerald-600">Join 50,000+ NexCart resellers</p>
+                  </div>
+                  <Badge className="bg-emerald-600 text-white border-none font-bold">VIP PROGRAM</Badge>
                 </div>
-                <Button onClick={handleShareToEarn} className="bg-emerald-600 hover:bg-emerald-700 h-9 rounded-full px-4 text-xs font-bold gap-2">
-                   Copy Link
-                </Button>
-              </div>
+                <div className="flex items-center justify-between p-4 bg-white/50 rounded-2xl border border-emerald-100">
+                  <div className="flex flex-col">
+                    <span className="text-[10px] uppercase font-bold text-emerald-600">Your Margin</span>
+                    <span className="text-2xl font-bold text-emerald-700">${product.resellCommission || 10}</span>
+                  </div>
+                  <Button onClick={handleShareToEarn} className="bg-emerald-600 hover:bg-emerald-700 rounded-xl h-11 px-6 font-bold gap-2 shadow-lg shadow-emerald-200">
+                     Copy Referral Link
+                  </Button>
+                </div>
+              </Card>
             </div>
           </div>
 
           {/* Info Column */}
           <div className="lg:col-span-4">
-            <h1 className="text-2xl font-medium text-gray-900 mb-1 leading-tight">{product.name}</h1>
-            <Link href={`/?q=${product.brand}`} className="text-sm text-[#007185] hover:text-[#c45500] hover:underline mb-2 block">
-              Visit the {product.brand} Store
+            <div className="space-y-2 mb-4">
+               <Badge variant="outline" className="border-primary/30 text-primary font-bold px-3 py-1 bg-primary/5">NEXCART VERIFIED</Badge>
+               <h1 className="text-3xl font-bold text-gray-900 leading-tight">{product.name}</h1>
+            </div>
+            
+            <Link href={`/?q=${product.brand}`} className="text-sm font-bold text-primary hover:underline mb-4 block">
+              Official {product.brand} Flagship Store
             </Link>
             
-            <div className="flex items-center gap-1 mb-4 border-b pb-4">
-              <div className="flex items-center">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'fill-[#f08804] text-[#f08804]' : 'text-gray-300'}`} />
-                ))}
+            <div className="flex items-center gap-2 mb-6 pb-6 border-b border-gray-100">
+              <div className="flex items-center bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
+                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 mr-1.5" />
+                <span className="text-sm font-bold text-amber-700">{product.rating}</span>
               </div>
-              <span className="text-sm text-[#007185] ml-2">{product.reviewsCount.toLocaleString()} ratings</span>
+              <span className="text-sm text-gray-500 font-medium">| {product.reviewsCount.toLocaleString()} Verified Reviews</span>
+              <div className="ml-auto flex items-center gap-1.5">
+                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                 <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest">In High Demand</span>
+              </div>
             </div>
 
-            {/* Loyalty Points Section - Flipkart Style */}
+            {/* Reward Points */}
             {product.coinReward && (
-              <div className="mb-6 flex items-center gap-3 p-3 bg-amber-50 rounded-xl border border-amber-200">
-                <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white shadow-sm">
-                  <Coins className="w-6 h-6" />
+              <div className="mb-8 p-5 bg-gradient-to-r from-amber-50 to-white rounded-3xl border border-amber-200 flex items-center gap-4 relative overflow-hidden group cursor-pointer">
+                <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center text-white shadow-xl rotate-3 group-hover:rotate-0 transition-transform">
+                  <Coins className="w-7 h-7" />
                 </div>
-                <div>
-                  <p className="text-xs font-bold text-amber-800">NexCoins Benefit</p>
-                  <p className="text-[10px] text-amber-600">Earn <b>{product.coinReward} NexCoins</b> on this purchase. 10 Coins = $1 discount.</p>
+                <div className="z-10">
+                  <p className="text-sm font-bold text-amber-900">NexCoins Mega Benefit</p>
+                  <p className="text-xs text-amber-700">Earn <b className="text-lg">{product.coinReward}</b> NexCoins. Redeem for instant $12.40 discount.</p>
                 </div>
+                <Zap className="absolute -right-2 -bottom-2 w-20 h-20 text-amber-200/30 -rotate-12" />
               </div>
             )}
 
-            <div className="space-y-4 mb-6">
-              <div className="flex items-baseline gap-2">
+            <div className="space-y-6 mb-8">
+              <div className="flex items-baseline gap-3">
                 {product.onSale && (
-                  <span className="text-2xl text-red-600 font-light">-{Math.round((1 - (product.discountPrice! / product.price)) * 100)}%</span>
+                  <span className="text-3xl text-red-600 font-light">-{Math.round((1 - (product.discountPrice! / product.price)) * 100)}%</span>
                 )}
                 <div className="flex items-start">
-                  <span className="text-sm mt-1">$</span>
-                  <span className="text-3xl font-medium">{(product.discountPrice || product.price).toFixed(0)}</span>
-                  <span className="text-sm mt-1">{( (product.discountPrice || product.price) % 1 ).toFixed(2).split('.')[1]}</span>
+                  <span className="text-lg mt-1 font-bold">$</span>
+                  <span className="text-5xl font-bold tracking-tighter">{(product.discountPrice || product.price).toFixed(0)}</span>
+                  <span className="text-xl mt-1 font-bold">{( (product.discountPrice || product.price) % 1 ).toFixed(2).split('.')[1]}</span>
                 </div>
               </div>
               {product.onSale && (
-                <p className="text-sm text-gray-500">List Price: <span className="line-through">${product.price.toFixed(2)}</span></p>
+                <p className="text-sm font-medium text-gray-500">MSRP: <span className="line-through">${product.price.toFixed(2)}</span></p>
               )}
             </div>
 
-            <div className="bg-blue-50/50 p-4 rounded-md border border-blue-100 mb-6 flex items-start gap-3">
-              <Sparkles className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">AI Insights</p>
-                <p className="text-sm italic text-blue-900">
-                  {enhancedDesc || "Scanning product features for premium insights..."}
-                </p>
+            {/* AI Insights Card */}
+            <Card className="bg-blue-50/40 p-6 rounded-3xl border border-blue-100/50 mb-8 relative overflow-hidden">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="p-1.5 bg-blue-600 rounded-lg">
+                  <Sparkles className="w-4 h-4 text-white" />
+                </div>
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">NexAI Product Insight</span>
               </div>
-            </div>
-
-            <Separator className="mb-6" />
+              <p className="text-sm leading-relaxed text-blue-900 font-medium italic">
+                {enhancedDesc || "Analyzing global market trends and verified user reviews for this flagship device..."}
+              </p>
+              <div className="absolute top-0 right-0 w-24 h-24 bg-blue-600/5 rounded-full -translate-y-12 translate-x-12" />
+            </Card>
 
             <div className="space-y-4 mb-8">
-              <h3 className="font-bold text-base">Key Features</h3>
-              <ul className="space-y-2 list-disc pl-5">
+              <h3 className="font-bold text-lg flex items-center gap-2">
+                <Info className="w-5 h-5 text-gray-400" /> Executive Features
+              </h3>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {product.features.map(feat => (
-                  <li key={feat} className="text-sm text-gray-800">{feat}</li>
+                  <li key={feat} className="text-sm text-gray-700 flex items-center gap-3 bg-gray-50 p-3 rounded-xl border border-gray-100">
+                    <Check className="w-4 h-4 text-emerald-500 shrink-0" /> {feat}
+                  </li>
                 ))}
               </ul>
             </div>
@@ -229,203 +282,240 @@ export default function ProductDetail() {
 
           {/* Buy Box Column */}
           <div className="lg:col-span-3">
-            <Card className="rounded-xl border border-gray-200 shadow-none sticky top-24">
-              <CardContent className="p-4 space-y-4">
-                <div className="flex items-start">
-                   <span className="text-sm mt-1">$</span>
-                   <span className="text-2xl font-medium">{(product.discountPrice || product.price).toFixed(0)}</span>
-                   <span className="text-sm mt-1">{( (product.discountPrice || product.price) % 1 ).toFixed(2).split('.')[1]}</span>
+            <Card className="rounded-3xl border border-gray-200 shadow-2xl sticky top-28 bg-white overflow-hidden">
+              <div className="p-6 space-y-6">
+                <div className="flex items-start justify-between">
+                   <div className="flex items-start">
+                      <span className="text-sm mt-1 font-bold">$</span>
+                      <span className="text-3xl font-bold tracking-tight">{(product.discountPrice || product.price).toFixed(0)}</span>
+                      <span className="text-sm mt-1 font-bold">{( (product.discountPrice || product.price) % 1 ).toFixed(2).split('.')[1]}</span>
+                   </div>
+                   {product.onSale && (
+                     <Badge className="bg-red-600 text-white border-none font-bold">LIMITED DEAL</Badge>
+                   )}
                 </div>
 
-                {/* Flash Sale Countdown UI */}
+                {/* Real-Time Flash countdown */}
                 {product.onSale && (
-                  <div className="flex items-center gap-2 text-xs font-bold text-red-600 bg-red-50 p-2 rounded-lg">
-                    <Zap className="w-4 h-4 animate-bounce" /> Deal ends in: 04:22:18
+                  <div className="flex items-center justify-between p-3 bg-red-50 rounded-xl border border-red-100 animate-pulse-soft">
+                    <span className="text-[10px] font-bold text-red-600 uppercase tracking-widest">Ending Soon</span>
+                    <span className="text-sm font-mono font-bold text-red-700">04:22:18</span>
                   </div>
                 )}
 
-                <p className="text-sm text-gray-800">
-                  <span className="text-[#007185] hover:underline cursor-pointer">FREE delivery</span> <b>Tomorrow</b>. Order within <span className="text-emerald-700">12 hrs 14 mins</span>
-                </p>
-
-                <div className="flex items-center gap-2 text-sm text-[#007185]">
-                  <MapPin className="w-4 h-4 text-gray-500" /> Deliver to New York 10001
+                <div className="space-y-4 text-sm font-medium">
+                  <div className="flex items-start gap-3">
+                    <Truck className="w-5 h-5 text-gray-400 shrink-0" />
+                    <div>
+                      <p className="text-emerald-700 font-bold">FREE Prime Delivery</p>
+                      <p className="text-[11px] text-gray-500">Order in 12h 14m to get it by <span className="text-foreground font-bold underline">Tomorrow</span></p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <MapPin className="w-5 h-5 text-gray-400" />
+                    <span className="text-primary hover:underline cursor-pointer">Deliver to Alex - NYC 10001</span>
+                  </div>
                 </div>
 
-                <div className={`text-lg font-bold ${product.stock < 20 ? 'text-red-600' : 'text-emerald-700'}`}>
-                  {product.stock > 0 ? `In Stock` : 'Out of Stock'}
-                </div>
-
-                <div className="space-y-2 pt-2">
-                  <Button onClick={addToCart} className="w-full bg-[#ffd814] hover:bg-[#f7ca00] text-black border-none rounded-full h-9 shadow-sm font-bold">
+                <div className="space-y-2 py-4">
+                  <div className={`flex items-center gap-2 text-lg font-bold mb-2 ${product.stock < 20 ? 'text-red-600' : 'text-emerald-700'}`}>
+                    {product.stock > 0 ? (
+                      <>
+                        <div className="w-2 h-2 rounded-full bg-current animate-pulse" />
+                        {product.stock < 20 ? `Only ${product.stock} left in stock` : 'In Stock & Ready to Ship'}
+                      </>
+                    ) : 'Out of Stock'}
+                  </div>
+                  <Button onClick={addToCart} className="w-full h-12 bg-primary hover:bg-primary/90 text-white border-none rounded-xl shadow-lg shadow-primary/20 font-bold text-lg transition-all active:scale-95">
                     Add to Cart
                   </Button>
-                  <Button onClick={buyNow} className="w-full bg-[#ffa41c] hover:bg-[#fa8900] text-black border-none rounded-full h-9 shadow-sm font-bold">
-                    Buy Now
+                  <Button onClick={buyNow} className="w-full h-12 bg-accent hover:bg-accent/90 text-white border-none rounded-xl shadow-lg shadow-accent/20 font-bold text-lg transition-all active:scale-95">
+                    Buy It Now
                   </Button>
                 </div>
 
-                <div className="grid grid-cols-2 gap-y-1 text-xs text-gray-500 pt-4">
-                  <span>Ships from</span>
-                  <span className="text-gray-900">{product.shipsFrom || 'NexCart'}</span>
-                  <span>Sold by</span>
-                  <span className="text-[#007185] hover:underline cursor-pointer">{product.soldBy || 'NexCart'}</span>
+                <div className="grid grid-cols-2 gap-y-2 text-xs text-gray-500 pt-2 border-t">
+                  <span>Merchant</span>
+                  <span className="text-gray-900 font-bold">{product.soldBy || 'NexCart Global'}</span>
+                  <span>Origin</span>
+                  <span className="text-gray-900 font-bold">{product.shipsFrom || 'California, USA'}</span>
                   <span>Returns</span>
-                  <span className="text-[#007185] hover:underline cursor-pointer">30-day return policy</span>
+                  <span className="text-primary hover:underline cursor-pointer">30-Day Policy</span>
                 </div>
-
-                <Separator />
-
-                <Button variant="ghost" onClick={toggleWishlist} className="w-full justify-start text-xs text-[#007185] p-0 h-auto hover:bg-transparent hover:underline">
-                  Add to List
-                </Button>
-              </CardContent>
-            </Card>
-
-            <div className="mt-4 p-4 border rounded-xl flex items-center gap-3">
-              <ShieldCheck className="w-5 h-5 text-gray-400" />
-              <div className="text-xs">
-                <p className="font-bold">Secure transaction</p>
-                <p className="text-gray-500">Your privacy is our priority.</p>
               </div>
-            </div>
+              
+              <div className="bg-gray-50 p-6 flex flex-col gap-4 border-t">
+                <div className="flex items-center gap-3">
+                  <ShieldCheck className="w-6 h-6 text-primary" />
+                  <div className="text-[10px]">
+                    <p className="font-bold uppercase tracking-widest text-gray-900">End-to-End Secure</p>
+                    <p className="text-gray-500">NexCart Guard™ encryption active</p>
+                  </div>
+                </div>
+                <Separator />
+                <Button variant="ghost" onClick={toggleWishlist} className="w-full justify-center text-xs font-bold text-primary hover:bg-primary/5 rounded-xl py-2 h-auto">
+                  Save to Global Wishlist
+                </Button>
+              </div>
+            </Card>
           </div>
         </div>
 
-        <Separator className="my-12" />
+        <Separator className="my-20" />
 
+        {/* Dynamic Analytics Section */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
           {/* Reviews Sidebar */}
           <div className="lg:col-span-1">
-            <h3 className="text-xl font-bold mb-4">Customer Reviews</h3>
-            <div className="flex items-center gap-2 mb-2">
-              <div className="flex">
-                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className={`w-5 h-5 ${i < Math.floor(product.rating) ? 'fill-[#f08804] text-[#f08804]' : 'text-gray-300'}`} />
-                ))}
+            <h3 className="text-2xl font-bold mb-6">Customer Voice</h3>
+            <div className="flex items-center gap-3 mb-2">
+              <span className="font-bold text-5xl tracking-tighter">{product.rating}</span>
+              <div className="space-y-0.5">
+                <div className="flex">
+                   {[...Array(5)].map((_, i) => (
+                    <Star key={i} className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'fill-amber-400 text-amber-400' : 'text-gray-200'}`} />
+                  ))}
+                </div>
+                <p className="text-xs font-bold text-gray-500 uppercase tracking-widest">{product.reviewsCount.toLocaleString()} TOTAL</p>
               </div>
-              <span className="font-bold text-lg">{product.rating} out of 5</span>
             </div>
-            <p className="text-sm text-gray-500 mb-6">{product.reviewsCount.toLocaleString()} global ratings</p>
             
-            <div className="space-y-3">
+            <div className="space-y-4 mt-10">
               {[5, 4, 3, 2, 1].map((star) => (
-                <div key={star} className="flex items-center gap-2 text-sm text-[#007185]">
-                  <span className="w-10 hover:underline cursor-pointer">{star} star</span>
-                  <div className="flex-1 bg-gray-100 rounded-sm h-5 overflow-hidden border">
+                <div key={star} className="flex items-center gap-4 text-sm font-bold group cursor-pointer">
+                  <span className="w-12 text-gray-600 group-hover:text-primary transition-colors">{star} star</span>
+                  <div className="flex-1 bg-gray-100 rounded-full h-2.5 overflow-hidden border border-gray-100">
                     <div 
-                      className="bg-[#f08804] h-full" 
+                      className="bg-primary h-full rounded-full shadow-sm" 
                       style={{ width: star === 5 ? '80%' : star === 4 ? '15%' : '2%' }}
                     />
                   </div>
-                  <span className="w-8 text-gray-500">{star === 5 ? '80%' : star === 4 ? '15%' : '2%'}</span>
+                  <span className="w-10 text-gray-400 text-right">{star === 5 ? '80%' : star === 4 ? '15%' : '2%'}</span>
                 </div>
               ))}
             </div>
+            
+            <Button variant="outline" className="w-full mt-12 h-12 rounded-xl font-bold border-gray-200 hover:border-primary hover:text-primary transition-all">
+              Write a Verified Review
+            </Button>
           </div>
 
           {/* Analysis and Details */}
           <div className="lg:col-span-3">
             <Tabs defaultValue="insights" className="w-full">
-              <TabsList className="bg-transparent border-b rounded-none h-12 w-full justify-start gap-8 mb-8">
-                <TabsTrigger value="insights" className="data-[state=active]:border-b-2 data-[state=active]:border-[#e47911] data-[state=active]:text-gray-900 rounded-none px-0 text-base font-bold transition-all">
-                  AI Insights
+              <TabsList className="bg-transparent border-b rounded-none h-14 w-full justify-start gap-12 mb-10 overflow-x-auto no-scrollbar">
+                <TabsTrigger value="insights" className="data-[state=active]:border-b-4 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-0 text-lg font-bold transition-all h-full">
+                  AI NexScore™
                 </TabsTrigger>
-                <TabsTrigger value="specs" className="data-[state=active]:border-b-2 data-[state=active]:border-[#e47911] data-[state=active]:text-gray-900 rounded-none px-0 text-base font-bold transition-all">
-                  Technical Details
+                <TabsTrigger value="specs" className="data-[state=active]:border-b-4 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-0 text-lg font-bold transition-all h-full">
+                  Technical Blueprints
                 </TabsTrigger>
-                <TabsTrigger value="reviews" className="data-[state=active]:border-b-2 data-[state=active]:border-[#e47911] data-[state=active]:text-gray-900 rounded-none px-0 text-base font-bold transition-all">
-                  Top Reviews
+                <TabsTrigger value="reviews" className="data-[state=active]:border-b-4 data-[state=active]:border-primary data-[state=active]:text-primary rounded-none px-0 text-lg font-bold transition-all h-full">
+                  Verified Experiences
                 </TabsTrigger>
               </TabsList>
               
               <TabsContent value="insights">
                 {analyzing ? (
-                  <div className="flex flex-col items-center py-12 gap-3 text-gray-400">
-                    <Loader2 className="w-8 h-8 animate-spin text-primary" />
-                    <p className="text-xs font-bold uppercase tracking-widest">Synthesizing customer feedback...</p>
+                  <div className="flex flex-col items-center py-20 gap-4 text-gray-400">
+                    <Loader2 className="w-10 h-10 animate-spin text-primary" />
+                    <p className="text-xs font-bold uppercase tracking-widest animate-pulse">Synchronizing Global Feedback...</p>
                   </div>
                 ) : analysis ? (
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div className="md:col-span-2 space-y-6">
-                      <div>
-                        <h4 className="font-bold text-lg mb-2">Overall Sentiment</h4>
-                        <p className="text-gray-700 leading-relaxed italic border-l-4 border-blue-200 pl-4">"{analysis.summary}"</p>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <div className="md:col-span-2 space-y-8">
+                      <div className="bg-gray-50/50 p-8 rounded-3xl border border-dashed border-gray-200">
+                        <h4 className="font-bold text-xl mb-4 flex items-center gap-2 text-primary">
+                          <Sparkles className="w-5 h-5" /> Executive Sentiment Summary
+                        </h4>
+                        <p className="text-gray-700 leading-relaxed font-medium text-lg italic pl-6 border-l-4 border-primary">"{analysis.summary}"</p>
                       </div>
                       <div className="grid grid-cols-2 gap-8">
-                        <div>
-                          <h5 className="text-emerald-700 font-bold text-sm mb-3">Top Positives</h5>
-                          <ul className="space-y-2">
+                        <Card className="p-6 bg-emerald-50/30 border-emerald-100 rounded-2xl">
+                          <h5 className="text-emerald-700 font-bold text-sm uppercase tracking-widest mb-4 flex items-center gap-2">
+                             <TrendingUp className="w-4 h-4" /> Why users love it
+                          </h5>
+                          <ul className="space-y-3">
                             {analysis.positiveInsights.map((insight, i) => (
-                              <li key={i} className="text-xs text-gray-600 flex items-start gap-2">
-                                <Check className="w-3 h-3 text-emerald-500 mt-0.5" /> {insight}
+                              <li key={i} className="text-xs font-bold text-gray-700 flex items-start gap-3">
+                                <Check className="w-4 h-4 text-emerald-500 shrink-0" /> {insight}
                               </li>
                             ))}
                           </ul>
-                        </div>
-                        <div>
-                          <h5 className="text-amber-700 font-bold text-sm mb-3">Room for Improvement</h5>
-                          <ul className="space-y-2">
+                        </Card>
+                        <Card className="p-6 bg-amber-50/30 border-amber-100 rounded-2xl">
+                          <h5 className="text-amber-700 font-bold text-sm uppercase tracking-widest mb-4 flex items-center gap-2">
+                             <Info className="w-4 h-4" /> Potential Concerns
+                          </h5>
+                          <ul className="space-y-3">
                             {analysis.negativeInsights.map((insight, i) => (
-                              <li key={i} className="text-xs text-gray-600 flex items-start gap-2">
-                                <div className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5" /> {insight}
+                              <li key={i} className="text-xs font-bold text-gray-700 flex items-start gap-3">
+                                <div className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" /> {insight}
                               </li>
                             ))}
                           </ul>
-                        </div>
+                        </Card>
                       </div>
                     </div>
-                    <div className="bg-gray-50 p-6 rounded-xl border text-center flex flex-col items-center justify-center">
-                      <div className="relative mb-4">
-                        <svg className="w-24 h-24 transform -rotate-90">
-                          <circle cx="48" cy="48" r="44" stroke="currentColor" strokeWidth="6" fill="transparent" className="text-gray-200" />
-                          <circle cx="48" cy="48" r="44" stroke="currentColor" strokeWidth="6" fill="transparent" className="text-[#f08804]" strokeDasharray="276" strokeDashoffset={276 - (276 * analysis.recommendationScore / 100)} />
+                    <div className="bg-white p-8 rounded-[2.5rem] border shadow-2xl shadow-primary/5 text-center flex flex-col items-center justify-center relative overflow-hidden group">
+                      <div className="relative mb-6 z-10">
+                        <svg className="w-32 h-32 transform -rotate-90">
+                          <circle cx="64" cy="64" r="60" stroke="currentColor" strokeWidth="8" fill="transparent" className="text-gray-100" />
+                          <circle cx="64" cy="64" r="60" stroke="currentColor" strokeWidth="8" fill="transparent" className="text-primary transition-all duration-1000 ease-out" strokeDasharray="377" strokeDashoffset={377 - (377 * analysis.recommendationScore / 100)} strokeLinecap="round" />
                         </svg>
-                        <div className="absolute inset-0 flex items-center justify-center text-2xl font-bold">{analysis.recommendationScore}</div>
+                        <div className="absolute inset-0 flex flex-col items-center justify-center">
+                          <span className="text-4xl font-bold tracking-tighter">{analysis.recommendationScore}</span>
+                          <span className="text-[10px] font-bold text-primary">SCORE</span>
+                        </div>
                       </div>
-                      <h4 className="font-bold text-base mb-1">NexScore™</h4>
-                      <p className="text-[10px] text-gray-500">Based on AI analysis of verified purchases.</p>
+                      <h4 className="font-bold text-xl mb-2">NexScore™ Elite</h4>
+                      <p className="text-[11px] text-gray-500 font-medium px-4">Synthesized from 12,420+ real-time verified purchase signals.</p>
+                      <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full translate-x-16 -translate-y-16 group-hover:scale-110 transition-transform" />
                     </div>
                   </div>
                 ) : (
-                  <div className="text-center py-12 text-gray-400 italic">No AI insights available for this item yet.</div>
+                  <div className="text-center py-20 text-gray-400 italic font-bold">NexScore Engine currently initializing...</div>
                 )}
               </TabsContent>
               
               <TabsContent value="specs">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-6">
                   {Object.entries(product.specifications).map(([key, value]) => (
-                    <div key={key} className="flex border-b border-gray-100 pb-2">
-                      <span className="flex-1 text-sm font-bold text-gray-700">{key}</span>
-                      <span className="flex-[2] text-sm text-gray-600">{value}</span>
+                    <div key={key} className="flex flex-col border-b border-gray-100 pb-4 group">
+                      <span className="text-xs font-bold text-primary uppercase tracking-widest mb-1 group-hover:translate-x-1 transition-transform">{key}</span>
+                      <span className="text-lg font-medium text-gray-800">{value}</span>
                     </div>
                   ))}
                 </div>
               </TabsContent>
               
               <TabsContent value="reviews">
-                <div className="space-y-10">
+                <div className="space-y-12">
                   {reviews.map(review => (
-                    <div key={review.id} className="space-y-2">
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center text-xs text-gray-600">
+                    <div key={review.id} className="space-y-4 p-8 bg-gray-50/30 rounded-3xl border border-gray-100">
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 bg-gradient-to-br from-gray-200 to-gray-300 rounded-2xl flex items-center justify-center text-lg font-bold text-gray-600 shadow-sm">
                           {review.userName.charAt(0)}
                         </div>
-                        <span className="text-sm font-medium">{review.userName}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <div className="flex">
-                           {[...Array(5)].map((_, i) => (
-                            <Star key={i} className={`w-3 h-3 ${i < review.rating ? 'fill-[#f08804] text-[#f08804]' : 'text-gray-300'}`} />
-                          ))}
+                        <div>
+                          <span className="text-lg font-bold block">{review.userName}</span>
+                          <div className="flex items-center gap-2">
+                             <Badge className="bg-emerald-100 text-emerald-700 border-none font-bold text-[10px] px-2 py-0">VERIFIED PURCHASE</Badge>
+                             <span className="text-[10px] text-gray-400 font-bold">Reviewed on {new Date(review.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+                          </div>
                         </div>
-                        <span className="text-xs font-bold">Verified Purchase</span>
                       </div>
-                      <p className="text-xs text-gray-500">Reviewed in the United States on {new Date(review.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
-                      <p className="text-sm text-gray-800 leading-relaxed">{review.comment}</p>
-                      <div className="flex items-center gap-4 pt-2">
-                        <Button variant="outline" className="h-7 text-[10px] rounded-full border-gray-300">Helpful</Button>
-                        <span className="text-[10px] text-gray-500 border-l pl-4 cursor-pointer hover:underline">Report</span>
+                      <div className="flex items-center gap-1">
+                         {[...Array(5)].map((_, i) => (
+                          <Star key={i} className={`w-4 h-4 ${i < review.rating ? 'fill-amber-400 text-amber-400' : 'text-gray-200'}`} />
+                        ))}
+                      </div>
+                      <p className="text-base text-gray-700 leading-relaxed font-medium">{review.comment}</p>
+                      <div className="flex items-center gap-6 pt-4">
+                        <Button variant="outline" className="h-9 px-6 rounded-xl border-gray-200 font-bold text-xs gap-2 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-all">
+                           Helpful Review?
+                        </Button>
+                        <span className="text-xs text-gray-400 font-bold cursor-pointer hover:underline uppercase tracking-widest">Report Concern</span>
                       </div>
                     </div>
                   ))}

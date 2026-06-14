@@ -1,8 +1,7 @@
-
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Search, MapPin, Menu, ChevronDown, User, Heart, Package, LogOut, Settings, Coins, Globe, Zap } from 'lucide-react';
+import { ShoppingCart, Search, MapPin, Menu, ChevronDown, User, Heart, Package, LogOut, Settings, Coins, Globe, Zap, Bell, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useState, useEffect } from 'react';
@@ -20,10 +19,12 @@ import { Badge } from '@/components/ui/badge';
 export default function Header() {
   const [cartCount, setCartCount] = useState(0);
   const [searchValue, setSearchValue] = useState('');
-  const [coins, setCoins] = useState(1240); // Mock Flipkart style SuperCoins
+  const [coins, setCoins] = useState(1240);
+  const [currentTime, setCurrentTime] = useState<string>('');
   const router = useRouter();
 
   useEffect(() => {
+    // Update cart
     const updateCounts = () => {
       const savedCart = localStorage.getItem('charthub_cart');
       if (savedCart) {
@@ -31,10 +32,18 @@ export default function Header() {
         setCartCount(items.reduce((acc: number, item: any) => acc + item.quantity, 0));
       }
     };
-    
     updateCounts();
     window.addEventListener('cart-updated', updateCounts);
-    return () => window.removeEventListener('cart-updated', updateCounts);
+
+    // Update time for "Real-Time" feel
+    const interval = setInterval(() => {
+      setCurrentTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    }, 1000);
+
+    return () => {
+      window.removeEventListener('cart-updated', updateCounts);
+      clearInterval(interval);
+    };
   }, []);
 
   const handleSearch = (e: React.FormEvent) => {
@@ -44,12 +53,21 @@ export default function Header() {
   };
 
   return (
-    <header className="w-full z-50">
-      {/* Top Main Bar */}
+    <header className="w-full z-50 sticky top-0 shadow-lg">
+      {/* Top Professional Ticker */}
+      <div className="bg-primary text-white text-[10px] h-6 flex items-center overflow-hidden font-bold uppercase tracking-[0.2em]">
+        <div className="animate-ticker whitespace-nowrap flex items-center gap-24 w-full">
+          <span>🚀 FLASH SALE: 50% OFF ALL ELECTRONICS FOR THE NEXT 2 HOURS</span>
+          <span>⚡️ FREE NEXCART PLUS MEMBERSHIP FOR NEW USERS</span>
+          <span>💎 EARN DOUBLE NEXCOINS ON EVERY PURCHASE TODAY</span>
+          <span>🔥 LIMITED STOCK: ONLY 12 UNITS LEFT FOR NEXPHONE 15 ULTRA</span>
+        </div>
+      </div>
+
       <div className="amazon-header h-16 flex items-center gap-4 px-4">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-1 group shrink-0 py-1 border border-transparent hover:border-white p-1 rounded-sm">
-          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-[#131921] font-headline font-bold text-xl">
+          <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center text-white font-headline font-bold text-xl shadow-lg">
             N
           </div>
           <span className="font-headline font-bold text-2xl tracking-tighter text-white">NexCart</span>
@@ -59,103 +77,111 @@ export default function Header() {
         <div className="hidden lg:flex flex-col text-white px-2 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer ml-2">
           <span className="text-[11px] text-gray-400 leading-none pl-4">Deliver to</span>
           <div className="flex items-center gap-1 font-bold text-sm">
-            <MapPin className="w-4 h-4" /> <span>New York 10001</span>
+            <MapPin className="w-4 h-4 text-primary" /> <span>New York 10001</span>
           </div>
         </div>
 
         {/* Search Bar */}
-        <form onSubmit={handleSearch} className="flex-1 flex max-w-4xl h-10 ml-2">
-          <div className="flex-1 flex items-center bg-white rounded-l-md overflow-hidden">
-             <div className="hidden md:flex items-center px-3 bg-gray-100 border-r text-xs text-gray-600 cursor-pointer h-full hover:bg-gray-200">
+        <form onSubmit={handleSearch} className="flex-1 flex max-w-4xl h-10 ml-2 group">
+          <div className="flex-1 flex items-center bg-white rounded-l-md overflow-hidden ring-offset-2 focus-within:ring-2 ring-primary transition-all">
+             <div className="hidden md:flex items-center px-4 bg-gray-100 border-r text-xs font-bold text-gray-600 cursor-pointer h-full hover:bg-gray-200 transition-colors">
                All <ChevronDown className="ml-1 w-3 h-3" />
              </div>
              <Input 
-                placeholder="Search products, brands and more" 
-                className="flex-1 border-none focus-visible:ring-0 text-gray-900 h-full placeholder:text-gray-500 text-base"
+                placeholder="Search products, brands and AI suggestions..." 
+                className="flex-1 border-none focus-visible:ring-0 text-gray-900 h-full placeholder:text-gray-400 text-sm font-medium"
                 value={searchValue}
                 onChange={(e) => setSearchValue(e.target.value)}
               />
           </div>
-          <Button type="submit" className="search-button hover:search-button rounded-l-none rounded-r-md h-10 w-12 flex items-center justify-center p-0">
+          <Button type="submit" className="search-button hover:search-button rounded-l-none rounded-r-md h-10 w-12 flex items-center justify-center p-0 shadow-lg">
             <Search className="w-6 h-6 text-[#131921]" />
           </Button>
         </form>
 
         {/* Right Nav Sections */}
         <div className="flex items-center gap-1">
-          {/* NexCoins - Flipkart SuperCoins Style */}
-          <div className="hidden md:flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-white/20 rounded-full text-white cursor-pointer transition-colors border border-white/10 mr-2">
-            <Coins className="w-4 h-4 text-primary" />
+          {/* Real-Time Ticker/Clock */}
+          <div className="hidden xl:flex items-center gap-2 px-3 text-white/80 border-r border-white/10 mr-2">
+            <Clock className="w-3.5 h-3.5" />
+            <span className="text-xs font-mono font-bold">{currentTime || '--:--'}</span>
+          </div>
+
+          {/* NexCoins */}
+          <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 rounded-full text-white cursor-pointer transition-all border border-white/10 mr-2 group">
+            <Coins className="w-4 h-4 text-primary group-hover:rotate-12 transition-transform" />
             <span className="text-xs font-bold">{coins}</span>
           </div>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <div className="flex flex-col text-white px-2 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer">
-                <span className="text-[11px] leading-none">Account</span>
+              <div className="flex flex-col text-white px-3 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer transition-colors">
+                <span className="text-[11px] leading-none text-gray-400">Account</span>
                 <div className="flex items-center font-bold text-sm">
                   Alex Rivera <ChevronDown className="ml-1 w-3 h-3 text-gray-400" />
                 </div>
               </div>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-[450px] p-0 overflow-hidden rounded-md mt-2">
-              <div className="p-4 text-center border-b bg-gray-50">
-                <Button className="bg-primary hover:bg-primary/90 text-[#131921] font-bold h-9 w-48 mb-2" asChild>
+            <DropdownMenuContent align="end" className="w-[450px] p-0 overflow-hidden rounded-xl mt-2 shadow-2xl border-primary/20 bg-white/95 backdrop-blur-xl">
+              <div className="p-6 text-center border-b bg-gradient-to-b from-gray-50 to-white">
+                <Button className="bg-primary hover:bg-primary/90 text-white font-bold h-11 w-full rounded-xl shadow-xl shadow-primary/20 mb-3" asChild>
                   <Link href="/login">Login / Sign up</Link>
                 </Button>
-                <p className="text-[11px]">Manage your orders, wishlist & nexcoins.</p>
+                <p className="text-[11px] text-muted-foreground font-medium">Unlock personalized deals, order tracking & NexCoins rewards.</p>
               </div>
-              <div className="flex divide-x">
-                <div className="flex-1 p-4 space-y-3">
-                  <DropdownMenuLabel className="p-0 text-sm font-bold">Shopping Hub</DropdownMenuLabel>
-                  <div className="space-y-2">
-                    <Link href="/wishlist" className="flex items-center gap-2 text-xs hover:text-orange-600 hover:underline"><Heart className="w-3 h-3" /> Wishlist</Link>
-                    <Link href="/deals" className="flex items-center gap-2 text-xs hover:text-orange-600 hover:underline"><Zap className="w-3 h-3" /> Flash Sales</Link>
+              <div className="flex divide-x divide-gray-100">
+                <div className="flex-1 p-6 space-y-4">
+                  <DropdownMenuLabel className="p-0 text-xs font-bold uppercase tracking-widest text-primary">Your Marketplace</DropdownMenuLabel>
+                  <div className="space-y-3">
+                    <Link href="/wishlist" className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-colors"><Heart className="w-4 h-4 text-red-500" /> Wishlist</Link>
+                    <Link href="/deals" className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-colors"><Zap className="w-4 h-4 text-amber-500" /> Flash Sales</Link>
+                    <Link href="/orders" className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-colors"><Package className="w-4 h-4 text-blue-500" /> Track Orders</Link>
                   </div>
                 </div>
-                <div className="flex-1 p-4 space-y-3">
-                  <DropdownMenuLabel className="p-0 text-sm font-bold">Reseller Program</DropdownMenuLabel>
-                  <div className="space-y-2">
-                    <Link href="/dashboard/seller" className="flex items-center gap-2 text-xs hover:text-orange-600 hover:underline"><Globe className="w-3 h-3" /> Become a Reseller</Link>
-                    <Link href="/orders" className="flex items-center gap-2 text-xs hover:text-orange-600 hover:underline"><Package className="w-3 h-3" /> My Orders</Link>
+                <div className="flex-1 p-6 space-y-4">
+                  <DropdownMenuLabel className="p-0 text-xs font-bold uppercase tracking-widest text-accent">Reseller Center</DropdownMenuLabel>
+                  <div className="space-y-3">
+                    <Link href="/dashboard/seller" className="flex items-center gap-3 text-sm font-medium hover:text-accent transition-colors"><Globe className="w-4 h-4 text-emerald-500" /> Reseller Program</Link>
+                    <Link href="/dashboard/admin" className="flex items-center gap-3 text-sm font-medium hover:text-accent transition-colors"><Settings className="w-4 h-4 text-gray-500" /> Settings</Link>
                     <DropdownMenuSeparator />
-                    <Link href="/login" className="flex items-center gap-2 text-xs hover:text-orange-600 hover:underline"><LogOut className="w-3 h-3" /> Logout</Link>
+                    <Link href="/login" className="flex items-center gap-3 text-sm font-bold text-destructive hover:bg-destructive/5 p-1 -ml-1 rounded transition-colors"><LogOut className="w-4 h-4" /> Sign Out</Link>
                   </div>
                 </div>
               </div>
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <Link href="/cart" className="flex items-end gap-1 px-2 py-1 border border-transparent hover:border-white rounded-sm text-white cursor-pointer relative h-12 ml-1">
+          <Link href="/cart" className="flex items-end gap-1 px-3 py-1 border border-transparent hover:border-white rounded-sm text-white cursor-pointer relative h-12 ml-1 transition-colors">
             <div className="relative">
               <ShoppingCart className="w-9 h-9" />
-              <span className="absolute top-[2px] left-1/2 -translate-x-1/2 font-bold text-[#f08804] text-base">
+              <Badge className="absolute -top-1 -right-1 bg-primary text-white border-none min-w-[20px] h-[20px] flex items-center justify-center p-1 text-[10px] font-bold shadow-lg">
                 {cartCount}
-              </span>
+              </Badge>
             </div>
             <span className="font-bold text-sm mb-1 hidden md:inline">Cart</span>
           </Link>
         </div>
       </div>
 
-      {/* Sub-header Bar - Flipkart/Amazon mix */}
-      <div className="amazon-sub-header h-10 flex items-center px-4 gap-2 text-white text-sm font-medium overflow-x-auto no-scrollbar">
-        <div className="flex items-center gap-1 px-2 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">
-          <Menu className="w-5 h-5" /> <span className="font-bold">All</span>
+      {/* Sub-header Bar */}
+      <div className="amazon-sub-header h-10 flex items-center px-4 gap-4 text-white text-xs font-bold overflow-x-auto no-scrollbar shadow-inner">
+        <div className="flex items-center gap-2 px-3 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap transition-colors">
+          <Menu className="w-5 h-5" /> <span>All Categories</span>
         </div>
-        <Link href="/deals" className="px-2 py-1 border border-transparent hover:border-white rounded-sm whitespace-nowrap flex items-center gap-1.5">
-          <Zap className="w-3 h-3 text-primary animate-pulse" /> Flash Deals
+        <Link href="/deals" className="px-3 py-1 border border-transparent hover:border-white rounded-sm whitespace-nowrap flex items-center gap-1.5 text-primary animate-pulse-soft">
+          <Zap className="w-3.5 h-3.5 fill-current" /> Mega Deals
         </Link>
-        <Link href="/categories" className="px-2 py-1 border border-transparent hover:border-white rounded-sm whitespace-nowrap">Categories</Link>
-        <Link href="/dashboard/seller" className="px-2 py-1 border border-transparent hover:border-white rounded-sm whitespace-nowrap font-bold text-primary">Become a Seller</Link>
-        <span className="px-2 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">Customer Service</span>
-        <span className="px-2 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">Sell & Earn</span>
+        <Link href="/categories" className="px-3 py-1 border border-transparent hover:border-white rounded-sm whitespace-nowrap hover:text-primary transition-colors">New Releases</Link>
+        <Link href="/dashboard/seller" className="px-3 py-1 border border-transparent hover:border-white rounded-sm whitespace-nowrap text-emerald-400">Sell & Earn</Link>
+        <span className="px-3 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">NexCart Plus</span>
+        <span className="px-3 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">Coupons</span>
         
-        <div className="hidden xl:flex ml-auto items-center gap-4 text-xs font-bold px-2">
-           <div className="flex items-center gap-2 hover:underline cursor-pointer">
-              <Coins className="w-3 h-3 text-primary" /> NexCoins Hub
+        <div className="hidden xl:flex ml-auto items-center gap-6 px-4">
+           <div className="flex items-center gap-2 hover:text-primary cursor-pointer transition-colors">
+              <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>Live Auctions</span>
            </div>
-           <Link href="/deals" className="hover:underline">Limited Time: 50% Off Reseller Kits</Link>
+           <Link href="/deals" className="text-white/60 hover:text-white transition-colors">Limited Time: Save 20% with NexCoins</Link>
         </div>
       </div>
     </header>

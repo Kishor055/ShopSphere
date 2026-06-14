@@ -4,49 +4,48 @@
 
 @layer base {
   :root {
-    --background: 210 20% 93%; /* #eaeded - Amazon Light Gray */
+    --background: 210 20% 98%;
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 35 91% 60%; /* #febd69 - Amazon Orange */
-    --primary-foreground: 222 47% 11%;
+    --primary: 221.2 83.2% 53.3%; /* Professional Blue #2563EB */
+    --primary-foreground: 210 40% 98%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222 47% 11.2%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 35 91% 55%; /* Amazon Darker Orange */
-    --accent-foreground: 222 47% 11.2%;
+    --accent: 262.1 83.3% 57.8%; /* Professional Purple #7C3AED */
+    --accent-foreground: 210 40% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 35 91% 60%;
-    --radius: 0.5rem;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.75rem;
   }
 
   .dark {
-    /* Amazon doesn't traditionally have a dark mode, but we'll maintain the high-end feel */
     --background: 222 47% 11%;
     --foreground: 210 40% 98%;
     --card: 217 33% 17%;
     --card-foreground: 210 40% 98%;
     --popover: 222 47% 11%;
     --popover-foreground: 210 40% 98%;
-    --primary: 35 91% 60%;
+    --primary: 217.2 91.2% 59.8%;
     --primary-foreground: 222 47% 11.2%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
-    --accent: 35 91% 55%;
+    --accent: 263.4 70% 50.4%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 35 91% 60%;
+    --ring: 224.3 76.3% 48%;
   }
 }
 
@@ -62,7 +61,19 @@
   }
 }
 
-/* Amazon Specific Utility Classes */
+@keyframes ticker {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+
+.glass-card {
+  @apply bg-card/60 backdrop-blur-md border border-border/50 shadow-sm hover:shadow-xl transition-all duration-300;
+}
+
 .amazon-header {
   background-color: #131921;
 }
@@ -79,14 +90,19 @@
   background-color: #f3a847;
 }
 
-.glass-card {
-  @apply bg-card border border-border shadow-sm hover:shadow-md transition-shadow;
-}
-
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
 }
