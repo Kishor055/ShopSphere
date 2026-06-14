@@ -1,17 +1,14 @@
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Search, User, MapPin, Menu, ChevronDown, Bell } from 'lucide-react';
+import { ShoppingCart, Search, MapPin, Menu, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useState, useEffect } from 'react';
-import { Badge } from '@/components/ui/badge';
 import { useRouter } from 'next/navigation';
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -45,6 +42,7 @@ export default function Header() {
     <header className="w-full z-50">
       {/* Top Main Bar */}
       <div className="amazon-header h-16 flex items-center gap-4 px-4">
+        {/* Logo */}
         <Link href="/" className="flex items-center gap-1 group shrink-0 py-1 border border-transparent hover:border-white p-1 rounded-sm">
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-[#131921] font-headline font-bold text-xl">
             N
@@ -52,6 +50,7 @@ export default function Header() {
           <span className="font-headline font-bold text-2xl tracking-tighter text-white">NexCart</span>
         </Link>
 
+        {/* Deliver to */}
         <div className="hidden lg:flex flex-col text-white px-2 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer">
           <span className="text-[11px] text-gray-400 leading-none pl-4">Deliver to</span>
           <div className="flex items-center gap-1 font-bold text-sm">
@@ -59,6 +58,7 @@ export default function Header() {
           </div>
         </div>
 
+        {/* Search Bar */}
         <form onSubmit={handleSearch} className="flex-1 flex max-w-4xl h-10 ml-2">
           <div className="flex-1 flex items-center bg-white rounded-l-md overflow-hidden">
              <div className="hidden md:flex items-center px-3 bg-gray-100 border-r text-xs text-gray-600 cursor-pointer h-full hover:bg-gray-200">
@@ -76,6 +76,7 @@ export default function Header() {
           </Button>
         </form>
 
+        {/* Right Nav Sections */}
         <div className="flex items-center gap-1">
           <div className="hidden xl:flex items-center gap-1 px-2 py-1 border border-transparent hover:border-white rounded-sm text-white cursor-pointer">
             <span className="text-xs font-bold">EN</span>

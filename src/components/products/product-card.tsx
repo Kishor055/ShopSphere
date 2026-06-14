@@ -35,6 +35,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <Card className="h-full flex flex-col border-none shadow-none bg-white p-4 group">
       <Link href={`/products/${product.id}`} className="flex flex-col h-full">
+        {/* Image Section */}
         <div className="relative aspect-square mb-4 bg-gray-50 flex items-center justify-center p-4">
           {product.image && (
             <Image
@@ -53,10 +54,12 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
         
         <CardContent className="p-0 flex flex-col flex-1">
+          {/* Title */}
           <h3 className="text-sm font-medium line-clamp-3 mb-1 group-hover:text-[#c45500] leading-tight">
             {product.name}
           </h3>
           
+          {/* Ratings */}
           <div className="flex items-center gap-1 mb-1">
             <div className="flex items-center">
               {renderStars(product.rating)}
@@ -66,6 +69,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             </span>
           </div>
 
+          {/* Pricing */}
           <div className="mt-auto">
             <div className="flex items-baseline gap-1">
               <span className="text-xs font-medium align-top mt-1">$</span>
@@ -82,6 +86,7 @@ export default function ProductCard({ product }: ProductCardProps) {
               </p>
             )}
             
+            {/* Prime / Delivery info */}
             <div className="flex items-center gap-1 mt-1">
               <Badge variant="outline" className="text-[10px] py-0 px-1 border-blue-600 text-blue-600 rounded-sm">
                 NexCart Plus

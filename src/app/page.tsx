@@ -45,6 +45,7 @@ export default function Home() {
       <Header />
       
       <main className="max-w-[1500px] mx-auto">
+        {/* Large Gateway Banner - Only on main landing */}
         {!searchQuery && selectedCategory === 'All' && (
           <div className="relative mb-8">
             <Carousel opts={{ loop: true }} className="w-full">
@@ -79,7 +80,7 @@ export default function Home() {
               <CarouselNext className="right-4 bg-transparent border-none text-white hover:bg-transparent" />
             </Carousel>
 
-            {/* Overlay Category Cards */}
+            {/* Overlay Category Cards - Gateway Style */}
             <div className="relative md:-mt-64 z-10 px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-8">
               {CATEGORIES.filter(c => c !== 'All').slice(0, 4).map(cat => (
                 <Card key={cat} className="rounded-none border-none shadow-none p-4">
@@ -108,8 +109,10 @@ export default function Home() {
         )}
 
         <div className="px-4">
+          {/* AI Recommended Section */}
           <AIRecommendations />
           
+          {/* Main Catalog */}
           <section id="catalog" className="bg-white p-6 mt-8">
             <div className="mb-6 flex items-center justify-between border-b pb-2">
               <h2 className="text-2xl font-bold">
@@ -144,6 +147,7 @@ export default function Home() {
         </div>
       </main>
 
+      {/* Footer Section */}
       <footer className="mt-12 bg-[#232f3e] text-white pt-12 pb-8">
         <div className="max-w-[1000px] mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
