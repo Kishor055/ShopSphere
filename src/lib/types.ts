@@ -14,6 +14,8 @@ export interface Product {
   discountPrice?: number;
   stock: number;
   specifications: Record<string, string>;
+  soldBy?: string;
+  shipsFrom?: string;
 }
 
 export interface Review {
@@ -33,7 +35,7 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  role: 'user' | 'admin';
+  role: 'user' | 'admin' | 'seller';
   avatar?: string;
 }
 

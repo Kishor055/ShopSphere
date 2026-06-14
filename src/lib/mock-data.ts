@@ -28,7 +28,9 @@ export const MOCK_PRODUCTS: Product[] = [
     onSale: true,
     discountPrice: 1099.00,
     stock: 45,
-    specifications: { 'Display': '6.7" Super Retina XDR', 'Chip': 'A17 Pro', 'Storage': '256GB', 'Camera': '48MP Main' }
+    specifications: { 'Display': '6.7" Super Retina XDR', 'Chip': 'A17 Pro', 'Storage': '256GB', 'Camera': '48MP Main' },
+    soldBy: 'Apple Store',
+    shipsFrom: 'NexCart'
   },
   {
     id: 'sony-wh1000xm5',
@@ -44,7 +46,9 @@ export const MOCK_PRODUCTS: Product[] = [
     onSale: true,
     discountPrice: 348.00,
     stock: 120,
-    specifications: { 'Battery Life': 'Up to 30h', 'Connection': 'Bluetooth 5.2', 'Weight': '250g' }
+    specifications: { 'Battery Life': 'Up to 30h', 'Connection': 'Bluetooth 5.2', 'Weight': '250g' },
+    soldBy: 'Sony Official',
+    shipsFrom: 'NexCart'
   },
   {
     id: 'macbook-m3-pro',
@@ -59,7 +63,9 @@ export const MOCK_PRODUCTS: Product[] = [
     features: ['M3 Pro Chip', 'Liquid Retina XDR', '18GB RAM', 'MagSafe Charging'],
     onSale: false,
     stock: 12,
-    specifications: { 'Processor': 'Apple M3 Pro', 'Display': '14.2"', 'RAM': '18GB', 'SSD': '512GB' }
+    specifications: { 'Processor': 'Apple M3 Pro', 'Display': '14.2"', 'RAM': '18GB', 'SSD': '512GB' },
+    soldBy: 'Apple Store',
+    shipsFrom: 'NexCart'
   },
   {
     id: 'lg-oled-c3',
@@ -75,7 +81,9 @@ export const MOCK_PRODUCTS: Product[] = [
     onSale: true,
     discountPrice: 1596.99,
     stock: 15,
-    specifications: { 'Resolution': '4K OLED', 'Refresh Rate': '120Hz', 'HDMI Ports': '4 (2.1)' }
+    specifications: { 'Resolution': '4K OLED', 'Refresh Rate': '120Hz', 'HDMI Ports': '4 (2.1)' },
+    soldBy: 'Electronics Direct',
+    shipsFrom: 'NexCart'
   },
   {
     id: 'dyson-v15',
@@ -90,7 +98,9 @@ export const MOCK_PRODUCTS: Product[] = [
     features: ['Laser Detection', 'HEPA Filtration', '60m Runtime', 'Piezo Sensor'],
     onSale: false,
     stock: 30,
-    specifications: { 'Suction Power': '230AW', 'Weight': '3kg', 'Runtime': '60 min' }
+    specifications: { 'Suction Power': '230AW', 'Weight': '3kg', 'Runtime': '60 min' },
+    soldBy: 'Dyson Home',
+    shipsFrom: 'NexCart'
   },
   {
     id: 'nike-air-max',
@@ -106,7 +116,9 @@ export const MOCK_PRODUCTS: Product[] = [
     onSale: true,
     discountPrice: 129.95,
     stock: 200,
-    specifications: { 'Material': 'Mesh/Synthetic', 'Sole': 'Rubber', 'Category': 'Running' }
+    specifications: { 'Material': 'Mesh/Synthetic', 'Sole': 'Rubber', 'Category': 'Running' },
+    soldBy: 'Nike Official',
+    shipsFrom: 'NexCart'
   },
   {
     id: 'stanley-quencher',
@@ -121,7 +133,9 @@ export const MOCK_PRODUCTS: Product[] = [
     features: ['Double-wall Vacuum', 'FlowState Lid', 'Dishwasher Safe', 'Car Cup Compatible'],
     onSale: false,
     stock: 500,
-    specifications: { 'Capacity': '40 oz', 'Material': 'Stainless Steel', 'Insulation': '2 days cold' }
+    specifications: { 'Capacity': '40 oz', 'Material': 'Stainless Steel', 'Insulation': '2 days cold' },
+    soldBy: 'Stanley Store',
+    shipsFrom: 'NexCart'
   },
   {
     id: 'lego-millennium',
@@ -137,7 +151,9 @@ export const MOCK_PRODUCTS: Product[] = [
     onSale: true,
     discountPrice: 135.99,
     stock: 45,
-    specifications: { 'Age': '9+', 'Pieces': '1351', 'Theme': 'Star Wars' }
+    specifications: { 'Age': '9+', 'Pieces': '1351', 'Theme': 'Star Wars' },
+    soldBy: 'LEGO Official',
+    shipsFrom: 'NexCart'
   },
   {
     id: 'hp-book-set',
@@ -153,7 +169,9 @@ export const MOCK_PRODUCTS: Product[] = [
     onSale: true,
     discountPrice: 52.16,
     stock: 1000,
-    specifications: { 'Format': 'Paperback', 'Genre': 'Fantasy', 'Author': 'J.K. Rowling' }
+    specifications: { 'Format': 'Paperback', 'Genre': 'Fantasy', 'Author': 'J.K. Rowling' },
+    soldBy: 'Book Haven',
+    shipsFrom: 'NexCart'
   },
   {
     id: 'airpods-pro-2',
@@ -169,7 +187,9 @@ export const MOCK_PRODUCTS: Product[] = [
     onSale: true,
     discountPrice: 189.99,
     stock: 300,
-    specifications: { 'Processor': 'Apple H2', 'Battery': '6h (Headphones)', 'Case': 'MagSafe/USB-C' }
+    specifications: { 'Processor': 'Apple H2', 'Battery': '6h (Headphones)', 'Case': 'MagSafe/USB-C' },
+    soldBy: 'Apple Store',
+    shipsFrom: 'NexCart'
   }
 ];
 
