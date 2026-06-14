@@ -1,8 +1,11 @@
+
 "use client";
 
 import Header from '@/components/layout/header';
 import ProductCard from '@/components/products/product-card';
 import AIRecommendations from '@/components/products/ai-recommendations';
+import FilterSidebar from '@/components/products/filter-sidebar';
+import ComparisonDrawer from '@/components/products/comparison-drawer';
 import { MOCK_PRODUCTS, CATEGORIES } from '@/lib/mock-data';
 import { useState, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -15,11 +18,18 @@ import {
   CarouselPrevious 
 } from '@/components/ui/carousel';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function Home() {
   const searchParams = useSearchParams();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
+  
+  // Filter States
+  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, 2500]);
+  const [selectedRating, setSelectedRating] = useState<number | null>(null);
 
   useEffect(() => {
     const cat = searchParams.get('category');
@@ -28,6 +38,10 @@ export default function Home() {
     }
     const query = searchParams.get('q');
     if (query) setSearchQuery(query);
+
+    // Simulate loading for Skeleton effect
+    const timer = setTimeout(() => setIsLoading(false), 800);
+    return () => clearTimeout(timer);
   }, [searchParams]);
 
   const filteredProducts = useMemo(() => {
@@ -36,16 +50,26 @@ export default function Home() {
       const searchMatch = !searchQuery || 
         p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
         p.description.toLowerCase().includes(searchQuery.toLowerCase());
-      return categoryMatch && searchMatch;
+      const brandMatch = selectedBrands.length === 0 || selectedBrands.includes(p.brand);
+      const priceMatch = p.price >= priceRange[0] && p.price <= priceRange[1];
+      const ratingMatch = selectedRating === null || p.rating >= selectedRating;
+      
+      return categoryMatch && searchMatch && brandMatch && priceMatch && ratingMatch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [selectedCategory, searchQuery, selectedBrands, priceRange, selectedRating]);
+
+  const handleFilterChange = (updates: any) => {
+    if ('brands' in updates) setSelectedBrands(updates.brands);
+    if ('price' in updates) setPriceRange(updates.price);
+    if ('rating' in updates) setSelectedRating(updates.rating);
+  };
 
   return (
     <div className="min-h-screen bg-[#eaeded] pb-20">
       <Header />
       
       <main className="max-w-[1500px] mx-auto">
-        {/* Large Gateway Banner - Only on main landing */}
+        {/* Large Gateway Banner */}
         {!searchQuery && selectedCategory === 'All' && (
           <div className="relative mb-8">
             <Carousel opts={{ loop: true }} className="w-full">
@@ -80,7 +104,7 @@ export default function Home() {
               <CarouselNext className="right-4 bg-transparent border-none text-white hover:bg-transparent" />
             </Carousel>
 
-            {/* Overlay Category Cards - Gateway Style */}
+            {/* Overlay Category Cards */}
             <div className="relative md:-mt-64 z-10 px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-8">
               {CATEGORIES.filter(c => c !== 'All').slice(0, 4).map(cat => (
                 <Card key={cat} className="rounded-none border-none shadow-none p-4">
@@ -108,44 +132,78 @@ export default function Home() {
           </div>
         )}
 
-        <div className="px-4">
-          {/* AI Recommended Section */}
-          <AIRecommendations />
-          
-          {/* Main Catalog */}
-          <section id="catalog" className="bg-white p-6 mt-8">
-            <div className="mb-6 flex items-center justify-between border-b pb-2">
-              <h2 className="text-2xl font-bold">
-                {searchQuery ? `Results for "${searchQuery}"` : 'Recommended for you'}
-              </h2>
-              {selectedCategory !== 'All' && (
-                <button onClick={() => setSelectedCategory('All')} className="text-sm text-blue-600 hover:text-[#c45500] hover:underline">
-                  Clear filter
-                </button>
-              )}
-            </div>
+        <div className="px-4 flex gap-8">
+          {/* Professional Sidebar Filter */}
+          <FilterSidebar 
+            onFilterChange={handleFilterChange}
+            selectedBrand={selectedBrands}
+            priceRange={priceRange}
+            selectedRating={selectedRating}
+          />
 
-            {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-                {filteredProducts.map(product => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
+          <div className="flex-1">
+            {/* AI Recommended Section */}
+            <AIRecommendations />
+            
+            {/* Main Catalog */}
+            <section id="catalog" className="bg-white p-6 mt-8 rounded-sm">
+              <div className="mb-6 flex items-center justify-between border-b pb-2">
+                <h2 className="text-2xl font-bold">
+                  {searchQuery ? `Results for "${searchQuery}"` : 'Recommended for you'}
+                </h2>
+                <div className="flex gap-4 items-center">
+                  {(selectedCategory !== 'All' || searchQuery || selectedBrands.length > 0 || selectedRating !== null) && (
+                    <button 
+                      onClick={() => {
+                        setSelectedCategory('All');
+                        setSearchQuery('');
+                        setSelectedBrands([]);
+                        setSelectedRating(null);
+                        setPriceRange([0, 2500]);
+                      }} 
+                      className="text-sm text-blue-600 hover:text-[#c45500] hover:underline"
+                    >
+                      Clear all filters
+                    </button>
+                  )}
+                  <span className="text-xs text-gray-500 font-bold uppercase tracking-widest">{filteredProducts.length} Results</span>
+                </div>
               </div>
-            ) : (
-              <div className="text-center py-20 bg-white">
-                <h3 className="text-xl font-bold mb-2">No results for "{searchQuery || selectedCategory}"</h3>
-                <p className="text-sm text-gray-600 mb-6">Try checking your spelling or use more general terms</p>
-                <button 
-                  onClick={() => { setSelectedCategory('All'); setSearchQuery(''); }}
-                  className="bg-primary hover:bg-primary/90 text-sm font-bold py-2 px-6 rounded-md shadow-sm"
-                >
-                  Go to NexCart Home
-                </button>
-              </div>
-            )}
-          </section>
+
+              {isLoading ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                  {[...Array(10)].map((_, i) => (
+                    <div key={i} className="space-y-4">
+                      <Skeleton className="aspect-square w-full rounded-md" />
+                      <Skeleton className="h-4 w-3/4" />
+                      <Skeleton className="h-4 w-1/2" />
+                    </div>
+                  ))}
+                </div>
+              ) : filteredProducts.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                  {filteredProducts.map(product => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-20 bg-white">
+                  <h3 className="text-xl font-bold mb-2">No results matching your filters</h3>
+                  <p className="text-sm text-gray-600 mb-6">Try adjusting your filters or search terms</p>
+                  <button 
+                    onClick={() => { setSelectedCategory('All'); setSearchQuery(''); setSelectedBrands([]); setSelectedRating(null); }}
+                    className="bg-primary hover:bg-primary/90 text-sm font-bold py-2 px-6 rounded-md shadow-sm"
+                  >
+                    Go to NexCart Home
+                  </button>
+                </div>
+              )}
+            </section>
+          </div>
         </div>
       </main>
+
+      <ComparisonDrawer />
 
       {/* Footer Section */}
       <footer className="mt-12 bg-[#232f3e] text-white pt-12 pb-8">

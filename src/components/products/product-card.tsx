@@ -1,19 +1,56 @@
+
 "use client";
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Star, StarHalf } from 'lucide-react';
+import { Star, StarHalf, Repeat, ShoppingCart } from 'lucide-react';
 import { Product } from '@/lib/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
 
 interface ProductCardProps {
   product: Product;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
+  const { toast } = useToast();
   const imageHint = PlaceHolderImages.find(img => img.id === product.id)?.imageHint || 'premium product';
+
+  const addToCompare = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const saved = localStorage.getItem('nexcart_compare');
+    const items: Product[] = saved ? JSON.parse(saved) : [];
+    
+    if (items.some(i => i.id === product.id)) {
+      toast({ title: "Already in comparison", description: "This item is already being compared." });
+      return;
+    }
+
+    if (items.length >= 3) {
+      toast({ title: "Comparison full", description: "You can compare up to 3 products at a time." });
+      return;
+    }
+
+    const newItems = [...items, product];
+    localStorage.setItem('nexcart_compare', JSON.stringify(newItems));
+    window.dispatchEvent(new Event('compare-updated'));
+    toast({ title: "Added to compare", description: `${product.name} added to comparison list.` });
+  };
+
+  const addToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const existing = localStorage.getItem('charthub_cart');
+    const cart = existing ? JSON.parse(existing) : [];
+    const itemIndex = cart.findIndex((i: any) => i.id === product.id);
+    if (itemIndex > -1) cart[itemIndex].quantity += 1;
+    else cart.push({ ...product, quantity: 1 });
+    localStorage.setItem('charthub_cart', JSON.stringify(cart));
+    window.dispatchEvent(new Event('cart-updated'));
+    toast({ title: "Added to Cart", description: `${product.name} is now in your bag.` });
+  };
 
   const renderStars = (rating: number) => {
     const stars = [];
@@ -33,7 +70,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <Card className="h-full flex flex-col border-none shadow-none bg-white p-4 group">
+    <Card className="h-full flex flex-col border-none shadow-none bg-white p-4 group relative">
       <Link href={`/products/${product.id}`} className="flex flex-col h-full">
         {/* Image Section */}
         <div className="relative aspect-square mb-4 bg-gray-50 flex items-center justify-center p-4">
@@ -51,6 +88,28 @@ export default function ProductCard({ product }: ProductCardProps) {
               Limited time deal
             </Badge>
           )}
+
+          {/* Quick Actions Hover Overlay */}
+          <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+            <Button 
+              size="icon" 
+              variant="secondary" 
+              className="rounded-full shadow-lg h-10 w-10 hover:bg-primary hover:text-[#131921]"
+              onClick={addToCompare}
+              title="Compare"
+            >
+              <Repeat className="w-5 h-5" />
+            </Button>
+            <Button 
+              size="icon" 
+              variant="secondary" 
+              className="rounded-full shadow-lg h-10 w-10 hover:bg-primary hover:text-[#131921]"
+              onClick={addToCart}
+              title="Add to Cart"
+            >
+              <ShoppingCart className="w-5 h-5" />
+            </Button>
+          </div>
         </div>
         
         <CardContent className="p-0 flex flex-col flex-1">
@@ -93,10 +152,6 @@ export default function ProductCard({ product }: ProductCardProps) {
               </Badge>
               <span className="text-[11px] text-gray-600">FREE delivery</span>
             </div>
-            
-            <p className="text-[11px] text-gray-600 font-bold mt-1">
-              Ships to New York
-            </p>
           </div>
         </CardContent>
       </Link>

@@ -32,10 +32,10 @@ export interface CartItem extends Product {
 }
 
 export interface User {
-  id: string;
-  name: string;
-  email: string;
-  role: 'user' | 'admin' | 'seller';
+  uid: string;
+  displayName: string | null;
+  email: string | null;
+  role: 'customer' | 'seller' | 'admin';
   avatar?: string;
 }
 
