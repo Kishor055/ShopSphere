@@ -1,9 +1,10 @@
 import type {Metadata} from 'next';
 import './globals.css';
+import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'NexCart | Enterprise AI-Powered Marketplace',
-  description: 'The world\'s most intelligent online marketplace for premium technology and lifestyle products.',
+  title: 'NexCart | Enterprise AI-Powered E-Commerce',
+  description: 'Shop Smarter. Live Better. The world\'s most intelligent online shopping ecosystem for premium tech and lifestyle products.',
 };
 
 export default function RootLayout({
@@ -21,6 +22,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background text-foreground min-h-screen">
         {children}
+        <Toaster />
       </body>
     </html>
   );

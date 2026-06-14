@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Search, User, Menu, Bell, Heart, ChevronDown, Sparkles, LayoutGrid } from 'lucide-react';
+import { ShoppingCart, Search, User, ChevronDown, Sparkles, LayoutGrid, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useState, useEffect } from 'react';
@@ -67,9 +67,12 @@ export default function Header() {
                 N
               </div>
             </div>
-            <span className="font-headline font-bold text-3xl hidden lg:block tracking-tighter">
-              Nex<span className="text-primary">Cart</span>
-            </span>
+            <div className="hidden lg:flex flex-col">
+              <span className="font-headline font-bold text-3xl tracking-tighter leading-none">
+                Nex<span className="text-primary">Cart</span>
+              </span>
+              <span className="text-[8px] font-bold uppercase tracking-[0.3em] text-muted-foreground">Shop Smarter. Live Better.</span>
+            </div>
           </Link>
 
           <nav className="hidden xl:flex items-center gap-1">
@@ -111,16 +114,11 @@ export default function Header() {
         <form onSubmit={handleSearch} className="flex-1 max-w-2xl mx-auto relative group">
           <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground transition-all group-focus-within:text-primary group-focus-within:scale-110" />
           <Input 
-            placeholder="Search our premium catalog..." 
+            placeholder="Search NexCart catalog..." 
             className="pl-14 h-14 bg-white/5 border-white/10 rounded-3xl focus-visible:ring-2 focus-visible:ring-primary/40 w-full transition-all text-lg font-medium"
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
           />
-          <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
-            <kbd className="hidden sm:inline-flex h-8 select-none items-center gap-1 rounded-xl border border-white/10 bg-white/5 px-2.5 font-mono text-[10px] font-medium opacity-100">
-              <span className="text-xs">⌘</span>K
-            </kbd>
-          </div>
         </form>
 
         <div className="flex items-center gap-3">
@@ -138,7 +136,7 @@ export default function Header() {
           <Button variant="default" className="relative gap-3 bg-primary hover:bg-primary/90 px-8 h-14 rounded-2xl shadow-2xl shadow-primary/40 border-t border-white/20" asChild>
             <Link href="/cart">
               <ShoppingCart className="w-6 h-6" />
-              <span className="hidden md:inline font-bold text-lg">Cart</span>
+              <span className="hidden md:inline font-bold text-lg">Bag</span>
               {cartCount > 0 && (
                 <Badge className="absolute -top-3 -right-3 h-8 w-8 flex items-center justify-center rounded-full bg-accent border-4 border-background p-0 text-xs font-bold" variant="default">
                   {cartCount}
@@ -160,10 +158,13 @@ export default function Header() {
                 <Link href="/login">Sign In</Link>
               </DropdownMenuItem>
               <DropdownMenuItem className="rounded-2xl h-12 px-4 focus:bg-primary/20 cursor-pointer" asChild>
-                <Link href="/dashboard">Dashboard</Link>
+                <Link href="/dashboard">User Dashboard</Link>
               </DropdownMenuItem>
               <DropdownMenuItem className="rounded-2xl h-12 px-4 focus:bg-primary/20 cursor-pointer" asChild>
-                <Link href="/orders">Order History</Link>
+                <Link href="/dashboard/seller">Seller Dashboard</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem className="rounded-2xl h-12 px-4 focus:bg-primary/20 cursor-pointer" asChild>
+                <Link href="/dashboard/admin">Admin Panel</Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-white/5 mx-2" />
               <DropdownMenuItem className="rounded-2xl h-12 px-4 text-destructive focus:bg-destructive/20 cursor-pointer">

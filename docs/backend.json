@@ -1,9 +1,8 @@
-
 {
   "entities": {
     "User": {
       "title": "User",
-      "description": "Enterprise user profile with role-based access.",
+      "description": "Enterprise user profile with multi-role access.",
       "type": "object",
       "properties": {
         "uid": { "type": "string" },
@@ -17,7 +16,7 @@
     },
     "Product": {
       "title": "Product",
-      "description": "Marketplace product entity.",
+      "description": "Enterprise marketplace product.",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
@@ -29,12 +28,25 @@
         "images": { "type": "array", "items": { "type": "string" } },
         "stock": { "type": "number" },
         "rating": { "type": "number" },
-        "features": { "type": "array", "items": { "type": "string" } }
+        "sellerId": { "type": "string" }
+      }
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase transaction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "items": { "type": "array" }
       }
     },
     "Review": {
       "title": "Review",
-      "description": "Customer product review.",
+      "description": "Customer feedback and sentiment.",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
@@ -52,15 +64,19 @@
   "firestore": {
     "/users/{userId}": {
       "schema": "User",
-      "description": "User profiles and account settings."
+      "description": "User profiles and settings."
     },
     "/products/{productId}": {
       "schema": "Product",
-      "description": "Global product catalog."
+      "description": "Master product catalog."
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Global order tracking."
     },
     "/products/{productId}/reviews/{reviewId}": {
       "schema": "Review",
-      "description": "Customer feedback for specific products."
+      "description": "Product-specific feedback."
     }
   }
 }

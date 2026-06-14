@@ -3,12 +3,12 @@
 import Header from '@/components/layout/header';
 import ProductCard from '@/components/products/product-card';
 import AIRecommendations from '@/components/products/ai-recommendations';
+import ShoppingAssistant from '@/components/ai/shopping-assistant';
 import { MOCK_PRODUCTS, CATEGORIES } from '@/lib/mock-data';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useState, useEffect, useMemo } from 'react';
-import { ArrowRight, ShoppingBag, ShieldCheck, SearchX, Globe, Zap, Sparkles, ChevronRight, Mail } from 'lucide-react';
-import { Toaster } from '@/components/ui/toaster';
+import { ArrowRight, SearchX, Globe, Sparkles, Mail, ShieldCheck } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { 
@@ -62,7 +62,7 @@ export default function Home() {
                 {
                   badge: "Limited Edition",
                   title: "The Future of Sound",
-                  desc: "Experience 360-degree spatial audio with our new Chart-X Pro series.",
+                  desc: "Experience 360-degree spatial audio with our new Nex-X Pro series.",
                   cta: "Explore Audio",
                   color: "from-emerald-600/20 to-blue-600/20"
                 }
@@ -222,7 +222,6 @@ export default function Home() {
                 <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer">
                   <Globe className="w-4 h-4" />
                 </div>
-                {/* Social icons placeholder */}
               </div>
             </div>
             <div>
@@ -264,7 +263,7 @@ export default function Home() {
         </div>
       </footer>
 
-      <Toaster />
+      <ShoppingAssistant />
     </div>
   );
 }
