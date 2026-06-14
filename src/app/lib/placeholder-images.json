@@ -21,57 +21,105 @@
     },
     {
       "id": "prod4",
-      "description": "High-Definition Web Camera",
+      "description": "Professional Web Camera",
       "imageUrl": "https://picsum.photos/seed/104/600/400",
       "imageHint": "web camera"
     },
     {
       "id": "prod5",
-      "description": "Ultra-Slim Laptop",
+      "description": "Ultra-Slim Business Laptop",
       "imageUrl": "https://picsum.photos/seed/105/600/400",
       "imageHint": "slim laptop"
     },
     {
       "id": "prod6",
-      "description": "Designer Denim Jacket",
-      "imageUrl": "https://picsum.photos/seed/201/600/400",
-      "imageHint": "denim jacket"
+      "description": "High-Performance Sneakers",
+      "imageUrl": "https://picsum.photos/seed/106/600/400",
+      "imageHint": "running shoes"
     },
     {
       "id": "prod7",
-      "description": "Modern Ceramic Vase",
-      "imageUrl": "https://picsum.photos/seed/202/600/400",
-      "imageHint": "ceramic vase"
+      "description": "Flagship Smartphone",
+      "imageUrl": "https://picsum.photos/seed/107/600/400",
+      "imageHint": "smartphone mobile"
     },
     {
       "id": "prod8",
-      "description": "The Art of Coding (Book)",
-      "imageUrl": "https://picsum.photos/seed/203/600/400",
-      "imageHint": "programming book"
+      "description": "Automatic Espresso Machine",
+      "imageUrl": "https://picsum.photos/seed/108/600/400",
+      "imageHint": "coffee machine"
     },
     {
       "id": "prod9",
-      "description": "Organic Arabica Coffee",
-      "imageUrl": "https://picsum.photos/seed/204/600/400",
-      "imageHint": "coffee beans"
+      "description": "Classic Denim Jacket",
+      "imageUrl": "https://picsum.photos/seed/109/600/400",
+      "imageHint": "denim jacket"
     },
     {
       "id": "prod10",
-      "description": "Yoga & Fitness Mat",
-      "imageUrl": "https://picsum.photos/seed/205/600/400",
+      "description": "Eco-Friendly Yoga Mat",
+      "imageUrl": "https://picsum.photos/seed/110/600/400",
       "imageHint": "yoga mat"
     },
     {
       "id": "prod11",
-      "description": "Anti-Aging Skincare Serum",
-      "imageUrl": "https://picsum.photos/seed/206/600/400",
-      "imageHint": "skincare bottle"
+      "description": "Premium Skincare Set",
+      "imageUrl": "https://picsum.photos/seed/111/600/400",
+      "imageHint": "skincare cosmetics"
     },
     {
       "id": "prod12",
-      "description": "Professional Chef's Knife",
-      "imageUrl": "https://picsum.photos/seed/207/600/400",
+      "description": "Chef's Damascus Knife",
+      "imageUrl": "https://picsum.photos/seed/112/600/400",
       "imageHint": "chef knife"
+    },
+    {
+      "id": "prod13",
+      "description": "Next-Gen Gaming Console",
+      "imageUrl": "https://picsum.photos/seed/113/600/400",
+      "imageHint": "gaming console"
+    },
+    {
+      "id": "prod14",
+      "description": "Cinema Mirrorless Camera",
+      "imageUrl": "https://picsum.photos/seed/114/600/400",
+      "imageHint": "professional camera"
+    },
+    {
+      "id": "prod15",
+      "description": "Waterproof Travel Backpack",
+      "imageUrl": "https://picsum.photos/seed/115/600/400",
+      "imageHint": "travel backpack"
+    },
+    {
+      "id": "prod16",
+      "description": "Smart LED Desk Lamp",
+      "imageUrl": "https://picsum.photos/seed/116/600/400",
+      "imageHint": "desk lamp"
+    },
+    {
+      "id": "prod17",
+      "description": "AI Programming Masterclass",
+      "imageUrl": "https://picsum.photos/seed/117/600/400",
+      "imageHint": "coding book"
+    },
+    {
+      "id": "prod18",
+      "description": "Adjustable Dumbbell Set",
+      "imageUrl": "https://picsum.photos/seed/118/600/400",
+      "imageHint": "dumbbells weights"
+    },
+    {
+      "id": "prod19",
+      "description": "Luxury Matcha Tea Set",
+      "imageUrl": "https://picsum.photos/seed/119/600/400",
+      "imageHint": "matcha tea"
+    },
+    {
+      "id": "prod20",
+      "description": "Classic Aviator Sunglasses",
+      "imageUrl": "https://picsum.photos/seed/120/600/400",
+      "imageHint": "aviator sunglasses"
     }
   ]
 }
