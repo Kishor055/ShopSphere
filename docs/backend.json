@@ -34,10 +34,12 @@
     },
     "Product": {
       "title": "Product",
-      "description": "ShopSphere marketplace product with variants and rich media.",
+      "description": "ShopSphere marketplace product with variants and logistics metadata.",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
+        "sku": { "type": "string" },
+        "barcode": { "type": "string" },
         "name": { "type": "string" },
         "description": { "type": "string" },
         "price": { "type": "number" },
@@ -45,7 +47,6 @@
         "category": { "type": "string" },
         "brand": { "type": "string" },
         "images": { "type": "array", "items": { "type": "string" } },
-        "videoUrl": { "type": "string" },
         "variants": {
           "type": "object",
           "properties": {
@@ -55,16 +56,16 @@
         },
         "specifications": { "type": "object" },
         "stock": { "type": "number" },
+        "warehouseId": { "type": "string" },
         "rating": { "type": "number" },
         "reviewsCount": { "type": "number" },
         "sellerId": { "type": "string" },
-        "coinReward": { "type": "number" },
-        "resellCommission": { "type": "number" }
+        "coinReward": { "type": "number" }
       }
     },
     "Order": {
       "title": "Order",
-      "description": "Customer purchase transaction record.",
+      "description": "Customer purchase transaction record with detailed timeline.",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
@@ -74,29 +75,12 @@
         "tax": { "type": "number" },
         "shipping": { "type": "number" },
         "total": { "type": "number" },
-        "status": { "type": "string", "enum": ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"] },
+        "status": { "type": "string", "enum": ["Pending", "Processing", "Packed", "Shipped", "Delivered", "Cancelled", "Returned"] },
         "shippingAddress": { "type": "object" },
         "paymentMethod": { "type": "string" },
-        "createdAt": { "type": "string", "format": "date-time" }
-      }
-    },
-    "Cart": {
-      "title": "Cart",
-      "description": "User's persistent shopping cart.",
-      "type": "object",
-      "properties": {
-        "userId": { "type": "string" },
-        "items": { "type": "array" },
+        "gstNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
-      }
-    },
-    "Wishlist": {
-      "title": "Wishlist",
-      "description": "User's saved items.",
-      "type": "object",
-      "properties": {
-        "userId": { "type": "string" },
-        "productIds": { "type": "array", "items": { "type": "string" } }
       }
     }
   },
@@ -115,14 +99,6 @@
     "/orders/{orderId}": {
       "schema": "Order",
       "description": "Order records."
-    },
-    "/carts/{userId}": {
-      "schema": "Cart",
-      "description": "User shopping carts."
-    },
-    "/wishlists/{userId}": {
-      "schema": "Wishlist",
-      "description": "User wishlists."
     }
   }
 }
