@@ -16,12 +16,16 @@ import {
   DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu";
 import { Badge } from '@/components/ui/badge';
+import { useAuth } from '@/firebase';
+import { signOut } from 'firebase/auth';
 
 export default function Header() {
   const [cartCount, setCartCount] = useState(0);
   const [searchValue, setSearchValue] = useState('');
   const [coins] = useState(1240);
   const [currentTime, setCurrentTime] = useState<string>('');
+  const [currency, setCurrency] = useState('USD');
+  const { auth, user } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -49,6 +53,13 @@ export default function Header() {
     e.preventDefault();
     if (searchValue.trim()) router.push(`/?q=${encodeURIComponent(searchValue.trim())}`);
     else router.push('/');
+  };
+
+  const handleLogout = async () => {
+    if (auth) {
+      await signOut(auth);
+      router.push('/');
+    }
   };
 
   return (
@@ -100,10 +111,19 @@ export default function Header() {
 
         {/* Right Nav Sections */}
         <div className="flex items-center gap-1">
-          <div className="hidden xl:flex items-center gap-2 px-3 text-white/80 border-r border-white/10 mr-2">
-            <Clock className="w-3.5 h-3.5" />
-            <span className="text-xs font-mono font-bold">{currentTime || '--:--'}</span>
-          </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 hover:bg-white/10 rounded-full text-white cursor-pointer transition-all border border-transparent hover:border-white/10 mr-2 group">
+                <Globe className="w-4 h-4" />
+                <span className="text-xs font-bold">{currency}</span>
+              </div>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-32">
+              <DropdownMenuItem onClick={() => setCurrency('USD')}>USD ($)</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setCurrency('EUR')}>EUR (€)</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setCurrency('GBP')}>GBP (£)</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 rounded-full text-white cursor-pointer transition-all border border-white/10 mr-2 group">
             <Coins className="w-4 h-4 text-primary group-hover:rotate-12 transition-transform" />
@@ -115,16 +135,27 @@ export default function Header() {
               <div className="flex flex-col text-white px-3 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer transition-colors">
                 <span className="text-[11px] leading-none text-gray-400">Account</span>
                 <div className="flex items-center font-bold text-sm">
-                  User <ChevronDown className="ml-1 w-3 h-3 text-gray-400" />
+                  {user ? (user.displayName || 'Explorer') : 'Sign In'} <ChevronDown className="ml-1 w-3 h-3 text-gray-400" />
                 </div>
               </div>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-[450px] p-0 overflow-hidden rounded-xl mt-2 shadow-2xl border-primary/20 bg-white/95 backdrop-blur-xl">
               <div className="p-6 text-center border-b bg-gradient-to-b from-gray-50 to-white">
-                <Button className="bg-primary hover:bg-primary/90 text-white font-bold h-11 w-full rounded-xl shadow-xl shadow-primary/20 mb-3" asChild>
-                  <Link href="/login">Login / Sign up</Link>
-                </Button>
-                <p className="text-[11px] text-muted-foreground font-medium">Unlock ShopSphere Plus, order tracking & NexCoins rewards.</p>
+                {user ? (
+                  <div className="space-y-2">
+                    <p className="font-bold">Welcome back, {user.displayName || user.email}</p>
+                    <Button variant="outline" className="w-full h-11 rounded-xl" asChild>
+                      <Link href="/dashboard/profile">Manage Profile</Link>
+                    </Button>
+                  </div>
+                ) : (
+                  <>
+                    <Button className="bg-primary hover:bg-primary/90 text-white font-bold h-11 w-full rounded-xl shadow-xl shadow-primary/20 mb-3" asChild>
+                      <Link href="/login">Login / Sign up</Link>
+                    </Button>
+                    <p className="text-[11px] text-muted-foreground font-medium">Unlock ShopSphere Plus, order tracking & NexCoins rewards.</p>
+                  </>
+                )}
               </div>
               <div className="flex divide-x divide-gray-100">
                 <div className="flex-1 p-6 space-y-4">
@@ -141,7 +172,11 @@ export default function Header() {
                     <Link href="/dashboard/seller" className="flex items-center gap-3 text-sm font-medium hover:text-accent transition-colors"><Globe className="w-4 h-4 text-emerald-500" /> Seller Console</Link>
                     <Link href="/dashboard/admin" className="flex items-center gap-3 text-sm font-medium hover:text-accent transition-colors"><Settings className="w-4 h-4 text-gray-500" /> Admin Tools</Link>
                     <DropdownMenuSeparator />
-                    <Link href="/login" className="flex items-center gap-3 text-sm font-bold text-destructive hover:bg-destructive/5 p-1 -ml-1 rounded transition-colors"><LogOut className="w-4 h-4" /> Sign Out</Link>
+                    {user && (
+                      <button onClick={handleLogout} className="flex items-center gap-3 text-sm font-bold text-destructive hover:bg-destructive/5 p-1 -ml-1 rounded transition-colors w-full text-left">
+                        <LogOut className="w-4 h-4" /> Sign Out
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>

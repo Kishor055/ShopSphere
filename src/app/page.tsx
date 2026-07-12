@@ -32,7 +32,8 @@ import {
   Gamepad2, 
   Dumbbell, 
   Car, 
-  Dog 
+  Dog,
+  Zap
 } from 'lucide-react';
 
 const CATEGORY_ICONS: Record<string, any> = {
@@ -257,7 +258,7 @@ export default function Home() {
             <div className="space-y-6">
               <h4 className="font-bold text-lg text-primary tracking-widest uppercase">Ecosystem</h4>
               <ul className="space-y-4 text-sm text-gray-400">
-                <li className="hover:text-white transition-colors cursor-pointer">About ShopSphere</li>
+                <li><Link href="/about" className="hover:text-white transition-colors">About ShopSphere</Link></li>
                 <li className="hover:text-white transition-colors cursor-pointer">Enterprise Careers</li>
                 <li className="hover:text-white transition-colors cursor-pointer">Press Center</li>
               </ul>
@@ -265,7 +266,7 @@ export default function Home() {
             <div className="space-y-6">
               <h4 className="font-bold text-lg text-primary tracking-widest uppercase">Monetize</h4>
               <ul className="space-y-4 text-sm text-gray-400">
-                <li className="hover:text-white transition-colors cursor-pointer">Sell on ShopSphere</li>
+                <li><Link href="/dashboard/seller" className="hover:text-white transition-colors">Sell on ShopSphere</Link></li>
                 <li className="hover:text-white transition-colors cursor-pointer">Global Affiliates</li>
                 <li className="hover:text-white transition-colors cursor-pointer">Fulfillment by Sphere</li>
               </ul>
@@ -281,7 +282,7 @@ export default function Home() {
             <div className="space-y-6">
               <h4 className="font-bold text-lg text-primary tracking-widest uppercase">Support</h4>
               <ul className="space-y-4 text-sm text-gray-400">
-                <li className="hover:text-white transition-colors cursor-pointer">Order Concierge</li>
+                <li><Link href="/faq" className="hover:text-white transition-colors">Order Concierge (FAQ)</Link></li>
                 <li className="hover:text-white transition-colors cursor-pointer">Shipping Logic</li>
                 <li className="hover:text-white transition-colors cursor-pointer">Help Portal</li>
               </ul>
@@ -294,8 +295,8 @@ export default function Home() {
             </div>
             <div className="flex flex-wrap justify-center gap-x-12 gap-y-4 text-[10px] text-gray-500 font-bold uppercase tracking-widest">
               <span className="hover:text-white transition-colors cursor-pointer">Governance</span>
-              <span className="hover:text-white transition-colors cursor-pointer">Privacy Matrix</span>
-              <span className="hover:text-white transition-colors cursor-pointer">AI Ethics Policy</span>
+              <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Matrix</Link></li>
+              <li><Link href="/terms" className="hover:text-white transition-colors">AI Ethics Policy (Terms)</Link></li>
             </div>
             <p className="text-[10px] text-gray-600 font-bold uppercase tracking-[0.3em]">© 2024 ShopSphere Global Holdings, Inc.</p>
           </div>
