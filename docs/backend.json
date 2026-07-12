@@ -12,13 +12,29 @@
         "role": { "type": "string", "enum": ["customer", "seller", "admin"] },
         "avatar": { "type": "string" },
         "nexCoins": { "type": "number", "default": 0 },
+        "phoneNumber": { "type": "string" },
+        "addresses": { 
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "type": { "type": "string", "enum": ["Home", "Work", "Other"] },
+              "street": { "type": "string" },
+              "city": { "type": "string" },
+              "state": { "type": "string" },
+              "zip": { "type": "string" },
+              "isDefault": { "type": "boolean" }
+            }
+          }
+        },
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "email", "role"]
     },
     "Product": {
       "title": "Product",
-      "description": "ShopSphere marketplace product.",
+      "description": "ShopSphere marketplace product with variants and rich media.",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
@@ -29,6 +45,15 @@
         "category": { "type": "string" },
         "brand": { "type": "string" },
         "images": { "type": "array", "items": { "type": "string" } },
+        "videoUrl": { "type": "string" },
+        "variants": {
+          "type": "object",
+          "properties": {
+            "colors": { "type": "array", "items": { "type": "string" } },
+            "sizes": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "specifications": { "type": "object" },
         "stock": { "type": "number" },
         "rating": { "type": "number" },
         "reviewsCount": { "type": "number" },
@@ -39,29 +64,39 @@
     },
     "Order": {
       "title": "Order",
-      "description": "Customer purchase transaction in ShopSphere.",
+      "description": "Customer purchase transaction record.",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
         "userId": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "tax": { "type": "number" },
+        "shipping": { "type": "number" },
         "total": { "type": "number" },
         "status": { "type": "string", "enum": ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"] },
-        "createdAt": { "type": "string", "format": "date-time" },
+        "shippingAddress": { "type": "object" },
         "paymentMethod": { "type": "string" },
-        "items": { "type": "array" }
+        "createdAt": { "type": "string", "format": "date-time" }
       }
     },
-    "Review": {
-      "title": "Review",
-      "description": "Product-specific feedback and sentiment.",
+    "Cart": {
+      "title": "Cart",
+      "description": "User's persistent shopping cart.",
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "productId": { "type": "string" },
         "userId": { "type": "string" },
-        "rating": { "type": "number" },
-        "comment": { "type": "string" },
-        "createdAt": { "type": "string", "format": "date-time" }
+        "items": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Wishlist": {
+      "title": "Wishlist",
+      "description": "User's saved items.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productIds": { "type": "array", "items": { "type": "string" } }
       }
     }
   },
@@ -71,19 +106,23 @@
   "firestore": {
     "/users/{userId}": {
       "schema": "User",
-      "description": "User profiles and settings."
+      "description": "User profiles and account settings."
     },
     "/products/{productId}": {
       "schema": "Product",
-      "description": "ShopSphere master product catalog."
+      "description": "Global product catalog."
     },
     "/orders/{orderId}": {
       "schema": "Order",
       "description": "Order records."
     },
-    "/products/{productId}/reviews/{reviewId}": {
-      "schema": "Review",
-      "description": "Product reviews."
+    "/carts/{userId}": {
+      "schema": "Cart",
+      "description": "User shopping carts."
+    },
+    "/wishlists/{userId}": {
+      "schema": "Wishlist",
+      "description": "User wishlists."
     }
   }
 }
