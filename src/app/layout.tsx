@@ -1,3 +1,4 @@
+
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
@@ -5,7 +6,7 @@ import RealTimeSocialProof from '@/components/ai/real-time-social-proof';
 import ShoppingAssistant from '@/components/ai/shopping-assistant';
 
 export const metadata: Metadata = {
-  title: 'NexCart | Enterprise AI-Powered E-Commerce',
+  title: 'ShopSphere | Enterprise AI-Powered E-Commerce',
   description: 'Shop Smarter. Live Better. The world\'s most intelligent online shopping ecosystem for premium tech and lifestyle products.',
 };
 

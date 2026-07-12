@@ -7,10 +7,18 @@ export const CATEGORIES = [
   'Electronics', 
   'Fashion', 
   'Home & Kitchen', 
-  'Books', 
+  'Grocery', 
   'Beauty', 
-  'Fitness', 
-  'Toys & Games'
+  'Books', 
+  'Furniture',
+  'Mobiles',
+  'Laptops',
+  'Watches',
+  'Shoes',
+  'Toys',
+  'Sports',
+  'Automotive',
+  'Pet Supplies'
 ];
 
 export const MOCK_PRODUCTS: Product[] = [
@@ -19,7 +27,7 @@ export const MOCK_PRODUCTS: Product[] = [
     name: 'Apple iPhone 15 Pro Max (256GB, Blue Titanium)',
     description: 'Forged in titanium and featuring the groundbreaking A17 Pro chip, a customizable Action button, and a more versatile Pro camera system.',
     price: 1199.00,
-    category: 'Electronics',
+    category: 'Mobiles',
     brand: 'Apple',
     image: PlaceHolderImages.find(img => img.id === 'iphone-15-pro')?.imageUrl || '',
     rating: 4.8,
@@ -30,7 +38,7 @@ export const MOCK_PRODUCTS: Product[] = [
     stock: 45,
     specifications: { 'Display': '6.7" Super Retina XDR', 'Chip': 'A17 Pro', 'Storage': '256GB', 'Camera': '48MP Main' },
     soldBy: 'Apple Store',
-    shipsFrom: 'NexCart',
+    shipsFrom: 'ShopSphere',
     coinReward: 50,
     resellCommission: 120
   },
@@ -50,7 +58,7 @@ export const MOCK_PRODUCTS: Product[] = [
     stock: 120,
     specifications: { 'Battery Life': 'Up to 30h', 'Connection': 'Bluetooth 5.2', 'Weight': '250g' },
     soldBy: 'Sony Official',
-    shipsFrom: 'NexCart',
+    shipsFrom: 'ShopSphere',
     coinReward: 20,
     resellCommission: 45
   },
@@ -59,7 +67,7 @@ export const MOCK_PRODUCTS: Product[] = [
     name: 'Nike Men Air Max 270 Running Shoes',
     description: 'Nike Air Max 270 combines the exaggerated tongue from Air Max 180 and classic elements from Air Max 93.',
     price: 160.00,
-    category: 'Fashion',
+    category: 'Shoes',
     brand: 'Nike',
     image: PlaceHolderImages.find(img => img.id === 'nike-air-max')?.imageUrl || '',
     rating: 4.6,
@@ -70,7 +78,7 @@ export const MOCK_PRODUCTS: Product[] = [
     stock: 200,
     specifications: { 'Material': 'Mesh/Synthetic', 'Sole': 'Rubber', 'Category': 'Running' },
     soldBy: 'Nike Official',
-    shipsFrom: 'NexCart',
+    shipsFrom: 'ShopSphere',
     coinReward: 10,
     resellCommission: 25
   },
@@ -79,7 +87,7 @@ export const MOCK_PRODUCTS: Product[] = [
     name: 'LEGO Star Wars Millennium Falcon Starship Building Set',
     description: 'Build and display an icon of the Star Wars universe with this highly detailed Millennium Falcon.',
     price: 169.99,
-    category: 'Toys & Games',
+    category: 'Toys',
     brand: 'LEGO',
     image: PlaceHolderImages.find(img => img.id === 'lego-millennium')?.imageUrl || '',
     rating: 4.9,
@@ -90,7 +98,7 @@ export const MOCK_PRODUCTS: Product[] = [
     stock: 45,
     specifications: { 'Age': '9+', 'Pieces': '1351', 'Theme': 'Star Wars' },
     soldBy: 'LEGO Official',
-    shipsFrom: 'NexCart',
+    shipsFrom: 'ShopSphere',
     coinReward: 15,
     resellCommission: 30
   },
@@ -109,7 +117,7 @@ export const MOCK_PRODUCTS: Product[] = [
     stock: 30,
     specifications: { 'Suction Power': '230AW', 'Weight': '3kg', 'Runtime': '60 min' },
     soldBy: 'Dyson Home',
-    shipsFrom: 'NexCart',
+    shipsFrom: 'ShopSphere',
     coinReward: 40,
     resellCommission: 100
   }

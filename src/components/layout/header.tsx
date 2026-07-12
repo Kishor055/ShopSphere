@@ -1,7 +1,8 @@
+
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Search, MapPin, Menu, ChevronDown, User, Heart, Package, LogOut, Settings, Coins, Globe, Zap, Bell, Clock } from 'lucide-react';
+import { ShoppingCart, Search, MapPin, Menu, ChevronDown, User, Heart, Package, LogOut, Settings, Coins, Globe, Zap, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useState, useEffect } from 'react';
@@ -19,12 +20,11 @@ import { Badge } from '@/components/ui/badge';
 export default function Header() {
   const [cartCount, setCartCount] = useState(0);
   const [searchValue, setSearchValue] = useState('');
-  const [coins, setCoins] = useState(1240);
+  const [coins] = useState(1240);
   const [currentTime, setCurrentTime] = useState<string>('');
   const router = useRouter();
 
   useEffect(() => {
-    // Update cart
     const updateCounts = () => {
       const savedCart = localStorage.getItem('charthub_cart');
       if (savedCart) {
@@ -35,7 +35,6 @@ export default function Header() {
     updateCounts();
     window.addEventListener('cart-updated', updateCounts);
 
-    // Update time for "Real-Time" feel
     const interval = setInterval(() => {
       setCurrentTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
     }, 1000);
@@ -58,19 +57,19 @@ export default function Header() {
       <div className="bg-primary text-white text-[10px] h-6 flex items-center overflow-hidden font-bold uppercase tracking-[0.2em]">
         <div className="animate-ticker whitespace-nowrap flex items-center gap-24 w-full">
           <span>🚀 FLASH SALE: 50% OFF ALL ELECTRONICS FOR THE NEXT 2 HOURS</span>
-          <span>⚡️ FREE NEXCART PLUS MEMBERSHIP FOR NEW USERS</span>
+          <span>⚡️ FREE SHOPSPHERE PLUS MEMBERSHIP FOR NEW USERS</span>
           <span>💎 EARN DOUBLE NEXCOINS ON EVERY PURCHASE TODAY</span>
-          <span>🔥 LIMITED STOCK: ONLY 12 UNITS LEFT FOR NEXPHONE 15 ULTRA</span>
+          <span>🔥 LIMITED STOCK: ONLY 12 UNITS LEFT FOR SPHEREO 15 ULTRA</span>
         </div>
       </div>
 
       <div className="amazon-header h-16 flex items-center gap-4 px-4">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-1 group shrink-0 py-1 border border-transparent hover:border-white p-1 rounded-sm">
-          <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center text-white font-headline font-bold text-xl shadow-lg">
-            N
+        <Link href="/" className="flex items-center gap-2 group shrink-0 py-1 border border-transparent hover:border-white p-1 rounded-sm">
+          <div className="w-9 h-9 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center text-white font-headline font-bold text-xl shadow-xl shadow-primary/20">
+            S
           </div>
-          <span className="font-headline font-bold text-2xl tracking-tighter text-white">NexCart</span>
+          <span className="font-headline font-bold text-2xl tracking-tighter text-white">ShopSphere</span>
         </Link>
 
         {/* Deliver to */}
@@ -88,7 +87,7 @@ export default function Header() {
                All <ChevronDown className="ml-1 w-3 h-3" />
              </div>
              <Input 
-                placeholder="Search products, brands and AI suggestions..." 
+                placeholder="Search ShopSphere catalog..." 
                 className="flex-1 border-none focus-visible:ring-0 text-gray-900 h-full placeholder:text-gray-400 text-sm font-medium"
                 value={searchValue}
                 onChange={(e) => setSearchValue(e.target.value)}
@@ -101,13 +100,11 @@ export default function Header() {
 
         {/* Right Nav Sections */}
         <div className="flex items-center gap-1">
-          {/* Real-Time Ticker/Clock */}
           <div className="hidden xl:flex items-center gap-2 px-3 text-white/80 border-r border-white/10 mr-2">
             <Clock className="w-3.5 h-3.5" />
             <span className="text-xs font-mono font-bold">{currentTime || '--:--'}</span>
           </div>
 
-          {/* NexCoins */}
           <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 rounded-full text-white cursor-pointer transition-all border border-white/10 mr-2 group">
             <Coins className="w-4 h-4 text-primary group-hover:rotate-12 transition-transform" />
             <span className="text-xs font-bold">{coins}</span>
@@ -118,7 +115,7 @@ export default function Header() {
               <div className="flex flex-col text-white px-3 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer transition-colors">
                 <span className="text-[11px] leading-none text-gray-400">Account</span>
                 <div className="flex items-center font-bold text-sm">
-                  Alex Rivera <ChevronDown className="ml-1 w-3 h-3 text-gray-400" />
+                  User <ChevronDown className="ml-1 w-3 h-3 text-gray-400" />
                 </div>
               </div>
             </DropdownMenuTrigger>
@@ -127,22 +124,22 @@ export default function Header() {
                 <Button className="bg-primary hover:bg-primary/90 text-white font-bold h-11 w-full rounded-xl shadow-xl shadow-primary/20 mb-3" asChild>
                   <Link href="/login">Login / Sign up</Link>
                 </Button>
-                <p className="text-[11px] text-muted-foreground font-medium">Unlock personalized deals, order tracking & NexCoins rewards.</p>
+                <p className="text-[11px] text-muted-foreground font-medium">Unlock ShopSphere Plus, order tracking & NexCoins rewards.</p>
               </div>
               <div className="flex divide-x divide-gray-100">
                 <div className="flex-1 p-6 space-y-4">
-                  <DropdownMenuLabel className="p-0 text-xs font-bold uppercase tracking-widest text-primary">Your Marketplace</DropdownMenuLabel>
+                  <DropdownMenuLabel className="p-0 text-xs font-bold uppercase tracking-widest text-primary">Your ShopSphere</DropdownMenuLabel>
                   <div className="space-y-3">
                     <Link href="/wishlist" className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-colors"><Heart className="w-4 h-4 text-red-500" /> Wishlist</Link>
-                    <Link href="/deals" className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-colors"><Zap className="w-4 h-4 text-amber-500" /> Flash Sales</Link>
-                    <Link href="/orders" className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-colors"><Package className="w-4 h-4 text-blue-500" /> Track Orders</Link>
+                    <Link href="/deals" className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-colors"><Zap className="w-4 h-4 text-amber-500" /> Mega Deals</Link>
+                    <Link href="/orders" className="flex items-center gap-3 text-sm font-medium hover:text-primary transition-colors"><Package className="w-4 h-4 text-blue-500" /> My Orders</Link>
                   </div>
                 </div>
                 <div className="flex-1 p-6 space-y-4">
-                  <DropdownMenuLabel className="p-0 text-xs font-bold uppercase tracking-widest text-accent">Reseller Center</DropdownMenuLabel>
+                  <DropdownMenuLabel className="p-0 text-xs font-bold uppercase tracking-widest text-accent">Management</DropdownMenuLabel>
                   <div className="space-y-3">
-                    <Link href="/dashboard/seller" className="flex items-center gap-3 text-sm font-medium hover:text-accent transition-colors"><Globe className="w-4 h-4 text-emerald-500" /> Reseller Program</Link>
-                    <Link href="/dashboard/admin" className="flex items-center gap-3 text-sm font-medium hover:text-accent transition-colors"><Settings className="w-4 h-4 text-gray-500" /> Settings</Link>
+                    <Link href="/dashboard/seller" className="flex items-center gap-3 text-sm font-medium hover:text-accent transition-colors"><Globe className="w-4 h-4 text-emerald-500" /> Seller Console</Link>
+                    <Link href="/dashboard/admin" className="flex items-center gap-3 text-sm font-medium hover:text-accent transition-colors"><Settings className="w-4 h-4 text-gray-500" /> Admin Tools</Link>
                     <DropdownMenuSeparator />
                     <Link href="/login" className="flex items-center gap-3 text-sm font-bold text-destructive hover:bg-destructive/5 p-1 -ml-1 rounded transition-colors"><LogOut className="w-4 h-4" /> Sign Out</Link>
                   </div>
@@ -172,16 +169,15 @@ export default function Header() {
           <Zap className="w-3.5 h-3.5 fill-current" /> Mega Deals
         </Link>
         <Link href="/categories" className="px-3 py-1 border border-transparent hover:border-white rounded-sm whitespace-nowrap hover:text-primary transition-colors">New Releases</Link>
-        <Link href="/dashboard/seller" className="px-3 py-1 border border-transparent hover:border-white rounded-sm whitespace-nowrap text-emerald-400">Sell & Earn</Link>
-        <span className="px-3 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">NexCart Plus</span>
-        <span className="px-3 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">Coupons</span>
+        <Link href="/dashboard/seller" className="px-3 py-1 border border-transparent hover:border-white rounded-sm whitespace-nowrap text-emerald-400">Sell on ShopSphere</Link>
+        <span className="px-3 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">ShopSphere Plus</span>
+        <span className="px-3 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">Gift Cards</span>
         
         <div className="hidden xl:flex ml-auto items-center gap-6 px-4">
            <div className="flex items-center gap-2 hover:text-primary cursor-pointer transition-colors">
               <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Live Auctions</span>
            </div>
-           <Link href="/deals" className="text-white/60 hover:text-white transition-colors">Limited Time: Save 20% with NexCoins</Link>
         </div>
       </div>
     </header>

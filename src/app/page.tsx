@@ -19,6 +19,36 @@ import {
 } from '@/components/ui/carousel';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Badge } from '@/components/ui/badge';
+import { 
+  Smartphone, 
+  Shirt, 
+  Home as HomeIcon, 
+  ShoppingCart, 
+  Sparkles, 
+  BookOpen, 
+  Armchair, 
+  Watch, 
+  Gamepad2, 
+  Dumbbell, 
+  Car, 
+  Dog 
+} from 'lucide-react';
+
+const CATEGORY_ICONS: Record<string, any> = {
+  'Mobiles': Smartphone,
+  'Fashion': Shirt,
+  'Home & Kitchen': HomeIcon,
+  'Grocery': ShoppingCart,
+  'Beauty': Sparkles,
+  'Books': BookOpen,
+  'Furniture': Armchair,
+  'Watches': Watch,
+  'Toys': Gamepad2,
+  'Sports': Dumbbell,
+  'Automotive': Car,
+  'Pet Supplies': Dog,
+};
 
 export default function Home() {
   const searchParams = useSearchParams();
@@ -26,7 +56,6 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   
-  // Filter States
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 2500]);
   const [selectedRating, setSelectedRating] = useState<number | null>(null);
@@ -39,7 +68,6 @@ export default function Home() {
     const query = searchParams.get('q');
     if (query) setSearchQuery(query);
 
-    // Simulate loading for Skeleton effect
     const timer = setTimeout(() => setIsLoading(false), 800);
     return () => clearTimeout(timer);
   }, [searchParams]);
@@ -69,22 +97,22 @@ export default function Home() {
       <Header />
       
       <main className="max-w-[1500px] mx-auto">
-        {/* Large Gateway Banner */}
+        {/* Large ShopSphere Banner */}
         {!searchQuery && selectedCategory === 'All' && (
           <div className="relative mb-8">
             <Carousel opts={{ loop: true }} className="w-full">
               <CarouselContent>
                 {[
                   {
-                    image: "https://picsum.photos/seed/amazon1/1500/600",
+                    image: "https://picsum.photos/seed/sphere1/1500/600",
                     hint: "ecommerce technology banner"
                   },
                   {
-                    image: "https://picsum.photos/seed/amazon2/1500/600",
+                    image: "https://picsum.photos/seed/sphere2/1500/600",
                     hint: "holiday shopping deals"
                   },
                   {
-                    image: "https://picsum.photos/seed/amazon3/1500/600",
+                    image: "https://picsum.photos/seed/sphere3/1500/600",
                     hint: "premium headphones audio"
                   }
                 ].map((slide, i) => (
@@ -93,7 +121,7 @@ export default function Home() {
                       <img 
                         src={slide.image} 
                         alt="Hero Banner" 
-                        className="w-full h-full object-cover [mask-image:linear-gradient(to_bottom,rgba(0,0,0,1)_60%,rgba(0,0,0,0)_100%)]"
+                        className="w-full h-full object-cover [mask-image:linear-gradient(to_bottom,rgba(0,0,0,1)_70%,rgba(0,0,0,0)_100%)]"
                         data-ai-hint={slide.hint}
                       />
                     </div>
@@ -104,26 +132,47 @@ export default function Home() {
               <CarouselNext className="right-4 bg-transparent border-none text-white hover:bg-transparent" />
             </Carousel>
 
-            {/* Overlay Category Cards */}
-            <div className="relative md:-mt-64 z-10 px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-8">
-              {CATEGORIES.filter(c => c !== 'All').slice(0, 4).map(cat => (
-                <Card key={cat} className="rounded-none border-none shadow-none p-4">
-                  <CardHeader className="p-0 mb-4">
-                    <CardTitle className="text-xl font-bold">{cat}</CardTitle>
+            {/* Premium Category Icon Bar */}
+            <div className="relative -mt-32 z-20 px-4 mb-8">
+              <div className="bg-white/70 backdrop-blur-xl border border-white/20 p-8 rounded-[2.5rem] shadow-2xl flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
+                {CATEGORIES.filter(c => c !== 'All').map(cat => {
+                  const Icon = CATEGORY_ICONS[cat] || Sparkles;
+                  return (
+                    <Link 
+                      key={cat} 
+                      href={`/?category=${cat}`} 
+                      className="flex flex-col items-center gap-3 group min-w-[100px]"
+                    >
+                      <div className="w-14 h-14 rounded-2xl bg-secondary flex items-center justify-center group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300 shadow-sm">
+                        <Icon className="w-7 h-7 text-primary group-hover:text-primary-foreground transition-colors" />
+                      </div>
+                      <span className="text-[11px] font-bold text-gray-700 uppercase tracking-widest">{cat}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* High-End Feature Sections */}
+            <div className="px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-8">
+              {['Laptops', 'Mobiles', 'Fashion', 'Home & Kitchen'].map(cat => (
+                <Card key={cat} className="rounded-3xl border-none shadow-xl p-6 glass-card overflow-hidden group">
+                  <CardHeader className="p-0 mb-6">
+                    <CardTitle className="text-2xl font-bold tracking-tight">{cat}</CardTitle>
                   </CardHeader>
                   <CardContent className="p-0">
                     <div className="grid grid-cols-2 gap-4">
-                      {MOCK_PRODUCTS.filter(p => p.category === cat).slice(0, 4).map(prod => (
-                        <Link key={prod.id} href={`/products/${prod.id}`} className="group">
-                          <div className="aspect-square bg-gray-50 flex items-center justify-center p-2 mb-1">
+                      {MOCK_PRODUCTS.filter(p => p.category === cat || (cat === 'Mobiles' && p.category === 'Mobiles')).slice(0, 4).map(prod => (
+                        <Link key={prod.id} href={`/products/${prod.id}`} className="group/item">
+                          <div className="aspect-square bg-gray-50/50 rounded-2xl flex items-center justify-center p-3 mb-2 group-hover/item:scale-105 transition-transform duration-300">
                             <img src={prod.image} alt={prod.name} className="max-h-full object-contain" />
                           </div>
-                          <p className="text-[11px] line-clamp-1 text-gray-700">{prod.name}</p>
+                          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 line-clamp-1">{prod.name}</p>
                         </Link>
                       ))}
                     </div>
-                    <Link href={`/?category=${cat}`} className="block mt-6 text-sm text-blue-600 hover:text-[#c45500] hover:underline">
-                      Shop now
+                    <Link href={`/?category=${cat}`} className="block mt-8 text-sm font-bold text-primary hover:underline">
+                      Explore All {cat} ›
                     </Link>
                   </CardContent>
                 </Card>
@@ -133,7 +182,6 @@ export default function Home() {
         )}
 
         <div className="px-4 flex gap-8">
-          {/* Professional Sidebar Filter */}
           <FilterSidebar 
             onFilterChange={handleFilterChange}
             selectedBrand={selectedBrands}
@@ -142,14 +190,12 @@ export default function Home() {
           />
 
           <div className="flex-1">
-            {/* AI Recommended Section */}
             <AIRecommendations />
             
-            {/* Main Catalog */}
-            <section id="catalog" className="bg-white p-6 mt-8 rounded-sm">
-              <div className="mb-6 flex items-center justify-between border-b pb-2">
-                <h2 className="text-2xl font-bold">
-                  {searchQuery ? `Results for "${searchQuery}"` : 'Recommended for you'}
+            <section id="catalog" className="bg-white/80 backdrop-blur-sm p-8 mt-8 rounded-[2.5rem] border border-white/20 shadow-xl">
+              <div className="mb-8 flex items-center justify-between border-b border-gray-100 pb-4">
+                <h2 className="text-3xl font-bold tracking-tight">
+                  {searchQuery ? `Results for "${searchQuery}"` : 'Curated for ShopSphere Elite'}
                 </h2>
                 <div className="flex gap-4 items-center">
                   {(selectedCategory !== 'All' || searchQuery || selectedBrands.length > 0 || selectedRating !== null) && (
@@ -161,40 +207,40 @@ export default function Home() {
                         setSelectedRating(null);
                         setPriceRange([0, 2500]);
                       }} 
-                      className="text-sm text-blue-600 hover:text-[#c45500] hover:underline"
+                      className="text-sm font-bold text-primary hover:underline"
                     >
-                      Clear all filters
+                      Reset Discovery
                     </button>
                   )}
-                  <span className="text-xs text-gray-500 font-bold uppercase tracking-widest">{filteredProducts.length} Results</span>
+                  <Badge variant="secondary" className="px-4 py-1 rounded-full text-xs font-bold">{filteredProducts.length} Premium Picks</Badge>
                 </div>
               </div>
 
               {isLoading ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
                   {[...Array(10)].map((_, i) => (
                     <div key={i} className="space-y-4">
-                      <Skeleton className="aspect-square w-full rounded-md" />
-                      <Skeleton className="h-4 w-3/4" />
-                      <Skeleton className="h-4 w-1/2" />
+                      <Skeleton className="aspect-square w-full rounded-[2rem]" />
+                      <Skeleton className="h-4 w-3/4 rounded-full" />
+                      <Skeleton className="h-4 w-1/2 rounded-full" />
                     </div>
                   ))}
                 </div>
               ) : filteredProducts.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
                   {filteredProducts.map(product => (
                     <ProductCard key={product.id} product={product} />
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-20 bg-white">
-                  <h3 className="text-xl font-bold mb-2">No results matching your filters</h3>
-                  <p className="text-sm text-gray-600 mb-6">Try adjusting your filters or search terms</p>
+                <div className="text-center py-32 bg-secondary/10 rounded-[3rem] border border-dashed border-gray-200">
+                  <h3 className="text-2xl font-bold mb-3">No matches in our vault</h3>
+                  <p className="text-muted-foreground mb-10 max-w-sm mx-auto">Try broadening your search or resetting the filters to explore our full enterprise catalog.</p>
                   <button 
                     onClick={() => { setSelectedCategory('All'); setSearchQuery(''); setSelectedBrands([]); setSelectedRating(null); }}
-                    className="bg-primary hover:bg-primary/90 text-sm font-bold py-2 px-6 rounded-md shadow-sm"
+                    className="bg-primary hover:bg-primary/90 text-white font-bold py-3 px-10 rounded-2xl shadow-xl shadow-primary/20 transition-all active:scale-95"
                   >
-                    Go to NexCart Home
+                    Return to ShopSphere Home
                   </button>
                 </div>
               )}
@@ -205,55 +251,53 @@ export default function Home() {
 
       <ComparisonDrawer />
 
-      {/* Footer Section */}
-      <footer className="mt-12 bg-[#232f3e] text-white pt-12 pb-8">
-        <div className="max-w-[1000px] mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-            <div>
-              <h4 className="font-bold mb-3 text-base">Get to Know Us</h4>
-              <ul className="space-y-2 text-sm text-gray-300">
-                <li className="hover:underline cursor-pointer">Careers</li>
-                <li className="hover:underline cursor-pointer">Blog</li>
-                <li className="hover:underline cursor-pointer">About NexCart</li>
+      <footer className="mt-20 bg-[#131921] text-white pt-20 pb-12">
+        <div className="max-w-[1200px] mx-auto px-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
+            <div className="space-y-6">
+              <h4 className="font-bold text-lg text-primary tracking-widest uppercase">Ecosystem</h4>
+              <ul className="space-y-4 text-sm text-gray-400">
+                <li className="hover:text-white transition-colors cursor-pointer">About ShopSphere</li>
+                <li className="hover:text-white transition-colors cursor-pointer">Enterprise Careers</li>
+                <li className="hover:text-white transition-colors cursor-pointer">Press Center</li>
               </ul>
             </div>
-            <div>
-              <h4 className="font-bold mb-3 text-base">Make Money with Us</h4>
-              <ul className="space-y-2 text-sm text-gray-300">
-                <li className="hover:underline cursor-pointer">Sell on NexCart</li>
-                <li className="hover:underline cursor-pointer">Become an Affiliate</li>
-                <li className="hover:underline cursor-pointer">Advertise Your Products</li>
+            <div className="space-y-6">
+              <h4 className="font-bold text-lg text-primary tracking-widest uppercase">Monetize</h4>
+              <ul className="space-y-4 text-sm text-gray-400">
+                <li className="hover:text-white transition-colors cursor-pointer">Sell on ShopSphere</li>
+                <li className="hover:text-white transition-colors cursor-pointer">Global Affiliates</li>
+                <li className="hover:text-white transition-colors cursor-pointer">Fulfillment by Sphere</li>
               </ul>
             </div>
-            <div>
-              <h4 className="font-bold mb-3 text-base">NexCart Payment Products</h4>
-              <ul className="space-y-2 text-sm text-gray-300">
-                <li className="hover:underline cursor-pointer">NexCart Business Card</li>
-                <li className="hover:underline cursor-pointer">Shop with Points</li>
-                <li className="hover:underline cursor-pointer">Reload Your Balance</li>
+            <div className="space-y-6">
+              <h4 className="font-bold text-lg text-primary tracking-widest uppercase">Financials</h4>
+              <ul className="space-y-4 text-sm text-gray-400">
+                <li className="hover:text-white transition-colors cursor-pointer">ShopSphere Business</li>
+                <li className="hover:text-white transition-colors cursor-pointer">SpherePoints Rewards</li>
+                <li className="hover:text-white transition-colors cursor-pointer">Currency Exchange</li>
               </ul>
             </div>
-            <div>
-              <h4 className="font-bold mb-3 text-base">Let Us Help You</h4>
-              <ul className="space-y-2 text-sm text-gray-300">
-                <li className="hover:underline cursor-pointer">Your Account</li>
-                <li className="hover:underline cursor-pointer">Your Orders</li>
-                <li className="hover:underline cursor-pointer">Shipping Rates & Policies</li>
-                <li className="hover:underline cursor-pointer">Help</li>
+            <div className="space-y-6">
+              <h4 className="font-bold text-lg text-primary tracking-widest uppercase">Support</h4>
+              <ul className="space-y-4 text-sm text-gray-400">
+                <li className="hover:text-white transition-colors cursor-pointer">Order Concierge</li>
+                <li className="hover:text-white transition-colors cursor-pointer">Shipping Logic</li>
+                <li className="hover:text-white transition-colors cursor-pointer">Help Portal</li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-gray-700 pt-8 flex flex-col items-center gap-6">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-[#131921] font-bold text-xl">N</div>
-              <span className="font-bold text-xl">NexCart</span>
+          <div className="border-t border-gray-800 pt-12 flex flex-col items-center gap-8">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center text-[#131921] font-bold text-2xl shadow-xl">S</div>
+              <span className="font-headline font-bold text-3xl tracking-tighter">ShopSphere</span>
             </div>
-            <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-xs text-gray-400">
-              <span className="hover:underline cursor-pointer">Conditions of Use</span>
-              <span className="hover:underline cursor-pointer">Privacy Notice</span>
-              <span className="hover:underline cursor-pointer">Your Ads Privacy Choices</span>
+            <div className="flex flex-wrap justify-center gap-x-12 gap-y-4 text-[10px] text-gray-500 font-bold uppercase tracking-widest">
+              <span className="hover:text-white transition-colors cursor-pointer">Governance</span>
+              <span className="hover:text-white transition-colors cursor-pointer">Privacy Matrix</span>
+              <span className="hover:text-white transition-colors cursor-pointer">AI Ethics Policy</span>
             </div>
-            <p className="text-xs text-gray-500">© 2024 NexCart.com, Inc. or its affiliates</p>
+            <p className="text-[10px] text-gray-600 font-bold uppercase tracking-[0.3em]">© 2024 ShopSphere Global Holdings, Inc.</p>
           </div>
         </div>
       </footer>

@@ -1,8 +1,9 @@
+
 {
   "entities": {
     "User": {
       "title": "User",
-      "description": "Enterprise user profile with multi-role access.",
+      "description": "Enterprise ShopSphere user profile with multi-role access.",
       "type": "object",
       "properties": {
         "uid": { "type": "string" },
@@ -10,30 +11,35 @@
         "displayName": { "type": "string" },
         "role": { "type": "string", "enum": ["customer", "seller", "admin"] },
         "avatar": { "type": "string" },
+        "nexCoins": { "type": "number", "default": 0 },
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "email", "role"]
     },
     "Product": {
       "title": "Product",
-      "description": "Enterprise marketplace product.",
+      "description": "ShopSphere marketplace product.",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
         "name": { "type": "string" },
         "description": { "type": "string" },
         "price": { "type": "number" },
+        "discountPrice": { "type": "number" },
         "category": { "type": "string" },
         "brand": { "type": "string" },
         "images": { "type": "array", "items": { "type": "string" } },
         "stock": { "type": "number" },
         "rating": { "type": "number" },
-        "sellerId": { "type": "string" }
+        "reviewsCount": { "type": "number" },
+        "sellerId": { "type": "string" },
+        "coinReward": { "type": "number" },
+        "resellCommission": { "type": "number" }
       }
     },
     "Order": {
       "title": "Order",
-      "description": "Customer purchase transaction.",
+      "description": "Customer purchase transaction in ShopSphere.",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
@@ -41,12 +47,13 @@
         "total": { "type": "number" },
         "status": { "type": "string", "enum": ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"] },
         "createdAt": { "type": "string", "format": "date-time" },
+        "paymentMethod": { "type": "string" },
         "items": { "type": "array" }
       }
     },
     "Review": {
       "title": "Review",
-      "description": "Customer feedback and sentiment.",
+      "description": "Product-specific feedback and sentiment.",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
@@ -59,7 +66,7 @@
     }
   },
   "auth": {
-    "providers": ["google.com", "password"]
+    "providers": ["google.com", "password", "phone"]
   },
   "firestore": {
     "/users/{userId}": {
@@ -68,15 +75,15 @@
     },
     "/products/{productId}": {
       "schema": "Product",
-      "description": "Master product catalog."
+      "description": "ShopSphere master product catalog."
     },
     "/orders/{orderId}": {
       "schema": "Order",
-      "description": "Global order tracking."
+      "description": "Order records."
     },
     "/products/{productId}/reviews/{reviewId}": {
       "schema": "Review",
-      "description": "Product-specific feedback."
+      "description": "Product reviews."
     }
   }
 }
