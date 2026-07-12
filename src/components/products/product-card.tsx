@@ -24,19 +24,19 @@ export default function ProductCard({ product }: ProductCardProps) {
     const items: Product[] = saved ? JSON.parse(saved) : [];
     
     if (items.some(i => i.id === product.id)) {
-      toast({ title: "Already in comparison", description: "This item is already being compared." });
+      toast({ title: "Resource Conflict", description: "This SKU is already in the comparison array." });
       return;
     }
 
     if (items.length >= 3) {
-      toast({ title: "Comparison full", description: "You can compare up to 3 products at a time." });
+      toast({ title: "Comparison Capacity", description: "You have reached the 3-item limit for standard comparison." });
       return;
     }
 
     const newItems = [...items, product];
     localStorage.setItem('nexcart_compare', JSON.stringify(newItems));
     window.dispatchEvent(new Event('compare-updated'));
-    toast({ title: "Added to compare", description: `${product.name} added to comparison list.` });
+    toast({ title: "SKU Synced", description: `${product.name} indexed for comparison.` });
   };
 
   const addToCart = (e: React.MouseEvent) => {
@@ -48,7 +48,7 @@ export default function ProductCard({ product }: ProductCardProps) {
     else cart.push({ ...product, quantity: 1 });
     localStorage.setItem('charthub_cart', JSON.stringify(cart));
     window.dispatchEvent(new Event('cart-updated'));
-    toast({ title: "Added to Cart", description: `${product.name} is now in your bag.` });
+    toast({ title: "Inventory Allotted", description: `${product.name} reserved in your shopping bag.` });
   };
 
   const renderStars = (rating: number) => {
@@ -58,9 +58,9 @@ export default function ProductCard({ product }: ProductCardProps) {
 
     for (let i = 0; i < 5; i++) {
       if (i < fullStars) {
-        stars.push(<Star key={i} className="w-3.5 h-3.5 fill-[#f08804] text-[#f08804]" />);
+        stars.push(<Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />);
       } else if (i === fullStars && hasHalfStar) {
-        stars.push(<StarHalf key={i} className="w-3.5 h-3.5 fill-[#f08804] text-[#f08804]" />);
+        stars.push(<StarHalf key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />);
       } else {
         stars.push(<Star key={i} className="w-3.5 h-3.5 text-gray-200" />);
       }
@@ -69,126 +69,124 @@ export default function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <Card className="h-full flex flex-col border-none shadow-none bg-white p-4 group relative overflow-hidden transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)] rounded-2xl">
+    <Card className="h-full flex flex-col border-none shadow-none bg-white dark:bg-white/5 p-5 group relative overflow-hidden transition-all duration-700 hover:shadow-[0_40px_100px_rgba(0,0,0,0.08)] rounded-[2.5rem] interactive-glow">
       <Link href={`/products/${product.id}`} className="flex flex-col h-full">
-        {/* Image Section - High Fidelity */}
-        <div className="relative aspect-square mb-5 bg-gray-50/50 rounded-2xl flex items-center justify-center p-6 overflow-hidden">
+        {/* Image Section - Enterprise Presentation */}
+        <div className="relative aspect-square mb-6 bg-gray-50/50 dark:bg-white/5 rounded-[2rem] flex items-center justify-center p-8 overflow-hidden">
           {product.image && (
             <Image
               src={product.image}
               alt={product.name}
               fill
-              className="object-contain p-4 transition-all duration-700 group-hover:scale-110 group-hover:rotate-1"
+              className="object-contain p-6 transition-all duration-1000 group-hover:scale-110 group-hover:rotate-1"
               data-ai-hint={imageHint}
             />
           )}
           
-          {/* Urgency & Status Badges */}
-          <div className="absolute top-2 left-2 flex flex-col gap-1.5">
+          {/* Status Badges */}
+          <div className="absolute top-4 left-4 flex flex-col gap-2">
             {product.onSale && (
-              <Badge className="bg-red-600 text-white border-none text-[9px] font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider shadow-lg">
-                Exclusive Deal
+              <Badge className="bg-red-600 text-white border-none text-[10px] font-black px-4 py-1.5 rounded-xl uppercase tracking-widest shadow-2xl shadow-red-500/30">
+                Flash Deal
               </Badge>
             )}
             {product.stock < 10 && product.stock > 0 && (
-              <Badge className="bg-amber-100 text-amber-700 border-amber-200 text-[9px] font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider">
-                Only {product.stock} Left
+              <Badge className="bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400 border-none text-[10px] font-black px-4 py-1.5 rounded-xl uppercase tracking-widest">
+                {product.stock} Units Left
               </Badge>
             )}
           </div>
 
-          {/* Flipkart Style Coin Indicator */}
+          {/* Reward Points */}
           {product.coinReward && (
-            <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-md p-2 rounded-xl flex items-center gap-1.5 shadow-sm border border-primary/10 transition-transform group-hover:scale-105">
-              <Coins className="w-4 h-4 text-amber-500" />
-              <span className="text-[10px] font-bold text-gray-700">+{product.coinReward}</span>
+            <div className="absolute top-4 right-4 bg-white/90 dark:bg-black/60 backdrop-blur-3xl p-2.5 rounded-2xl flex items-center gap-2 shadow-xl border border-primary/10 transition-transform group-hover:scale-110">
+              <Coins className="w-5 h-5 text-amber-500" />
+              <span className="text-[11px] font-black text-gray-800 dark:text-white">+{product.coinReward}</span>
             </div>
           )}
 
-          {/* Quick Actions Hover Overlay */}
-          <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-3">
+          {/* Quick Action Overlays */}
+          <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center gap-4">
             <Button 
               size="icon" 
               variant="secondary" 
-              className="rounded-2xl shadow-2xl h-12 w-12 hover:bg-primary hover:text-white transition-all hover:scale-110"
+              className="rounded-2xl shadow-3xl h-14 w-14 hover:bg-primary hover:text-white transition-all hover:scale-110 border-none bg-white/90 backdrop-blur-3xl"
               onClick={addToCompare}
-              title="Compare Specifications"
             >
-              <Repeat className="w-5 h-5" />
+              <Repeat className="w-6 h-6" />
             </Button>
             <Button 
               size="icon" 
               variant="secondary" 
-              className="rounded-2xl shadow-2xl h-12 w-12 hover:bg-primary hover:text-white transition-all hover:scale-110"
+              className="rounded-2xl shadow-3xl h-14 w-14 hover:bg-primary hover:text-white transition-all hover:scale-110 border-none bg-white/90 backdrop-blur-3xl"
               onClick={addToCart}
-              title="Add to Shopping Bag"
             >
-              <ShoppingCart className="w-5 h-5" />
+              <ShoppingCart className="w-6 h-6" />
             </Button>
           </div>
         </div>
         
         <CardContent className="p-0 flex flex-col flex-1">
-          {/* Brand & Category Breadcrumb */}
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[10px] font-bold text-primary uppercase tracking-widest">{product.brand}</span>
-            <div className="flex items-center gap-1 text-[10px] text-gray-400 font-bold uppercase tracking-tighter">
-              <TrendingUp className="w-3 h-3" /> Trending
+          {/* Brand Header */}
+          <div className="flex items-center justify-between mb-2 px-1">
+            <span className="text-[11px] font-black text-primary uppercase tracking-[0.3em]">{product.brand}</span>
+            <div className="flex items-center gap-1.5 text-[11px] text-gray-400 font-bold uppercase tracking-widest">
+              <TrendingUp className="w-3.5 h-3.5" /> High Demand
             </div>
           </div>
 
           {/* Title */}
-          <h3 className="text-sm font-bold line-clamp-2 mb-2 group-hover:text-primary leading-snug transition-colors">
+          <h3 className="text-base font-black line-clamp-2 mb-3 group-hover:text-primary leading-tight transition-colors px-1 h-10 overflow-hidden">
             {product.name}
           </h3>
           
-          {/* Ratings */}
-          <div className="flex items-center gap-2 mb-4">
+          {/* Verified Feed Stats */}
+          <div className="flex items-center gap-3 mb-6 px-1">
             <div className="flex items-center">
               {renderStars(product.rating)}
             </div>
-            <span className="text-[11px] text-gray-400 font-bold">
-              ({product.reviewsCount.toLocaleString()})
+            <span className="text-[11px] text-gray-400 font-black uppercase tracking-tighter">
+              ({product.reviewsCount.toLocaleString()} Audits)
             </span>
           </div>
 
-          {/* Pricing - Pro Presentation */}
-          <div className="mt-auto space-y-3">
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-sm font-bold align-top mt-1 text-gray-900">$</span>
-              <span className="text-3xl font-black tracking-tighter text-gray-900 leading-none">
+          {/* Transaction Block */}
+          <div className="mt-auto space-y-4 px-1">
+            <div className="flex items-baseline gap-2">
+              <span className="text-lg font-black align-top mt-1 text-gray-900 dark:text-white">$</span>
+              <span className="text-4xl font-black tracking-tighter text-gray-900 dark:text-white leading-none">
                 {Math.floor(product.discountPrice || product.price)}
               </span>
-              <span className="text-sm font-bold align-top mt-1 text-gray-900">
+              <span className="text-lg font-black align-top mt-1 text-gray-900 dark:text-white">
                 .{((product.discountPrice || product.price) % 1).toFixed(2).split('.')[1]}
               </span>
               {product.onSale && (
-                <span className="ml-2 text-xs font-bold text-red-600 uppercase tracking-tighter">
-                  -{Math.round((1 - (product.discountPrice! / product.price)) * 100)}% Off
+                <span className="ml-2 text-[10px] font-black text-red-600 uppercase tracking-widest bg-red-50 dark:bg-red-500/10 px-2 py-0.5 rounded-lg">
+                  -{Math.round((1 - (product.discountPrice! / product.price)) * 100)}%
                 </span>
               )}
             </div>
             
-            {/* Meesho Style Share & Earn Indicator */}
+            {/* Social Commerce Hook */}
             {product.resellCommission && (
-              <div className="p-2 bg-emerald-50 rounded-xl border border-emerald-100 flex items-center justify-between group/resell cursor-pointer hover:bg-emerald-100 transition-colors">
-                <div className="flex items-center gap-2">
-                   <div className="p-1 bg-emerald-600 rounded-lg">
-                    <Share2 className="w-3 h-3 text-white" />
+              <div className="p-3 bg-emerald-50 dark:bg-emerald-500/5 rounded-2xl border border-emerald-100 dark:border-emerald-500/10 flex items-center justify-between group/resell cursor-pointer hover:bg-emerald-100 transition-all duration-300">
+                <div className="flex items-center gap-2.5">
+                   <div className="p-1.5 bg-emerald-600 rounded-lg shadow-lg shadow-emerald-500/20">
+                    <Share2 className="w-3.5 h-3.5 text-white" />
                    </div>
-                   <span className="text-[10px] font-bold text-emerald-800 uppercase tracking-tight">Share & Earn</span>
+                   <span className="text-[10px] font-black text-emerald-800 dark:text-emerald-400 uppercase tracking-widest">Resell Commission</span>
                 </div>
-                <span className="text-[11px] font-black text-emerald-700">${product.resellCommission}</span>
+                <span className="text-sm font-black text-emerald-700 dark:text-emerald-500">${product.resellCommission}</span>
               </div>
             )}
             
-            {/* Enterprise Logistics info */}
-            <div className="flex items-center justify-between pt-1">
-              <div className="flex items-center gap-2">
-                <Badge variant="outline" className="text-[9px] py-0.5 px-2 border-blue-200 text-blue-700 bg-blue-50/50 font-bold rounded-lg uppercase tracking-tighter">
+            {/* Logistics Footer */}
+            <div className="flex items-center justify-between pt-2 border-t border-gray-50 dark:border-white/5">
+              <div className="flex items-center gap-3">
+                <Badge variant="outline" className="text-[9px] py-1 px-3 border-primary/20 text-primary bg-primary/5 font-black rounded-lg uppercase tracking-[0.2em]">
                   Sphere Plus
                 </Badge>
-                <span className="text-[10px] text-emerald-600 font-bold">Free Next-Day</span>
+                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-black uppercase tracking-widest">Free Express</span>
               </div>
             </div>
           </div>
