@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import RealTimeSocialProof from '@/components/ai/real-time-social-proof';
 import ShoppingAssistant from '@/components/ai/shopping-assistant';
 import { FirebaseClientProvider } from '@/firebase';
+import FirebaseErrorListener from '@/components/FirebaseErrorListener';
 
 export const metadata: Metadata = {
   title: 'ShopSphere | Enterprise AI-Powered E-Commerce',
@@ -26,6 +27,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background text-foreground min-h-screen">
         <FirebaseClientProvider>
+          <FirebaseErrorListener />
           {children}
           <ShoppingAssistant />
           <RealTimeSocialProof />

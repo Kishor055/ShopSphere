@@ -2,7 +2,7 @@
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Search, MapPin, Menu, ChevronDown, User, Heart, Package, LogOut, Settings, Coins, Globe, Zap, Clock } from 'lucide-react';
+import { ShoppingCart, Search, MapPin, Menu, ChevronDown, User, Heart, Package, LogOut, Settings, Coins, Globe, Zap, Bell, Languages } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useState, useEffect } from 'react';
@@ -16,16 +16,16 @@ import {
   DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu";
 import { Badge } from '@/components/ui/badge';
-import { useAuth } from '@/firebase';
+import { useAuth, useUser } from '@/firebase';
 import { signOut } from 'firebase/auth';
 
 export default function Header() {
   const [cartCount, setCartCount] = useState(0);
   const [searchValue, setSearchValue] = useState('');
-  const [coins] = useState(1240);
-  const [currentTime, setCurrentTime] = useState<string>('');
   const [currency, setCurrency] = useState('USD');
-  const { auth, user } = useAuth();
+  const [language, setLanguage] = useState('EN');
+  const { auth } = useAuth();
+  const { user } = useUser();
   const router = useRouter();
 
   useEffect(() => {
@@ -38,15 +38,7 @@ export default function Header() {
     };
     updateCounts();
     window.addEventListener('cart-updated', updateCounts);
-
-    const interval = setInterval(() => {
-      setCurrentTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-    }, 1000);
-
-    return () => {
-      window.removeEventListener('cart-updated', updateCounts);
-      clearInterval(interval);
-    };
+    return () => window.removeEventListener('cart-updated', updateCounts);
   }, []);
 
   const handleSearch = (e: React.FormEvent) => {
@@ -87,7 +79,7 @@ export default function Header() {
         <div className="hidden lg:flex flex-col text-white px-2 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer ml-2">
           <span className="text-[11px] text-gray-400 leading-none pl-4">Deliver to</span>
           <div className="flex items-center gap-1 font-bold text-sm">
-            <MapPin className="w-4 h-4 text-primary" /> <span>New York 10001</span>
+            <MapPin className="w-4 h-4 text-primary" /> <span>{user?.addresses?.[0]?.city || 'New York 10001'}</span>
           </div>
         </div>
 
@@ -125,9 +117,28 @@ export default function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
 
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 hover:bg-white/10 rounded-full text-white cursor-pointer transition-all border border-transparent hover:border-white/10 mr-2 group">
+                <Languages className="w-4 h-4" />
+                <span className="text-xs font-bold">{language}</span>
+              </div>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-32">
+              <DropdownMenuItem onClick={() => setLanguage('EN')}>English</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setLanguage('ES')}>Español</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setLanguage('FR')}>Français</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
           <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 rounded-full text-white cursor-pointer transition-all border border-white/10 mr-2 group">
             <Coins className="w-4 h-4 text-primary group-hover:rotate-12 transition-transform" />
-            <span className="text-xs font-bold">{coins}</span>
+            <span className="text-xs font-bold">{user?.nexCoins || 0}</span>
+          </div>
+
+          <div className="hidden sm:flex items-center justify-center w-10 h-10 hover:bg-white/10 rounded-full text-white cursor-pointer relative transition-colors">
+            <Bell className="w-5 h-5" />
+            <div className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-[#131921]" />
           </div>
 
           <DropdownMenu>
@@ -144,9 +155,14 @@ export default function Header() {
                 {user ? (
                   <div className="space-y-2">
                     <p className="font-bold">Welcome back, {user.displayName || user.email}</p>
-                    <Button variant="outline" className="w-full h-11 rounded-xl" asChild>
-                      <Link href="/dashboard/profile">Manage Profile</Link>
-                    </Button>
+                    <div className="grid grid-cols-2 gap-2">
+                      <Button variant="outline" className="h-11 rounded-xl" asChild>
+                        <Link href="/dashboard/profile">Manage Profile</Link>
+                      </Button>
+                      <Button variant="outline" className="h-11 rounded-xl" asChild>
+                        <Link href="/dashboard">Order Status</Link>
+                      </Button>
+                    </div>
                   </div>
                 ) : (
                   <>
@@ -205,13 +221,13 @@ export default function Header() {
         </Link>
         <Link href="/categories" className="px-3 py-1 border border-transparent hover:border-white rounded-sm whitespace-nowrap hover:text-primary transition-colors">New Releases</Link>
         <Link href="/dashboard/seller" className="px-3 py-1 border border-transparent hover:border-white rounded-sm whitespace-nowrap text-emerald-400">Sell on ShopSphere</Link>
-        <span className="px-3 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">ShopSphere Plus</span>
-        <span className="px-3 py-1 border border-transparent hover:border-white rounded-sm cursor-pointer whitespace-nowrap">Gift Cards</span>
+        <Link href="/about" className="px-3 py-1 border border-transparent hover:border-white rounded-sm whitespace-nowrap">About Us</Link>
+        <Link href="/faq" className="px-3 py-1 border border-transparent hover:border-white rounded-sm whitespace-nowrap">Help Center</Link>
         
         <div className="hidden xl:flex ml-auto items-center gap-6 px-4">
            <div className="flex items-center gap-2 hover:text-primary cursor-pointer transition-colors">
               <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Live Auctions</span>
+              <span>Live Auctions Active</span>
            </div>
         </div>
       </div>

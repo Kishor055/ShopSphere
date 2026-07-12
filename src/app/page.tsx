@@ -33,7 +33,9 @@ import {
   Dumbbell, 
   Car, 
   Dog,
-  Zap
+  Zap,
+  Clock,
+  History
 } from 'lucide-react';
 
 const CATEGORY_ICONS: Record<string, any> = {
@@ -56,6 +58,7 @@ export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
+  const [recentlyViewed, setRecentlyViewed] = useState<string[]>([]);
   
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 2500]);
@@ -68,6 +71,10 @@ export default function Home() {
     }
     const query = searchParams.get('q');
     if (query) setSearchQuery(query);
+
+    // Recently Viewed Logic
+    const saved = localStorage.getItem('shopsphere_history');
+    if (saved) setRecentlyViewed(JSON.parse(saved));
 
     const timer = setTimeout(() => setIsLoading(false), 800);
     return () => clearTimeout(timer);
@@ -193,6 +200,30 @@ export default function Home() {
           <div className="flex-1">
             <AIRecommendations />
             
+            {/* Recently Viewed Bar */}
+            {recentlyViewed.length > 0 && (
+              <section className="mb-12 bg-white/50 backdrop-blur-sm p-6 rounded-[2rem] border border-white/20">
+                <div className="flex items-center gap-2 mb-6">
+                  <History className="w-5 h-5 text-primary" />
+                  <h3 className="text-xl font-bold">Pick up where you left off</h3>
+                </div>
+                <div className="flex gap-6 overflow-x-auto no-scrollbar pb-2">
+                  {recentlyViewed.map(id => {
+                    const product = MOCK_PRODUCTS.find(p => p.id === id);
+                    if (!product) return null;
+                    return (
+                      <Link key={id} href={`/products/${id}`} className="shrink-0 w-32 group">
+                        <div className="aspect-square bg-white rounded-xl p-2 mb-2 shadow-sm group-hover:shadow-md transition-shadow">
+                          <img src={product.image} alt={product.name} className="w-full h-full object-contain" />
+                        </div>
+                        <p className="text-[10px] font-bold line-clamp-1 uppercase tracking-widest text-muted-foreground">{product.name}</p>
+                      </Link>
+                    )
+                  })}
+                </div>
+              </section>
+            )}
+
             <section id="catalog" className="bg-white/80 backdrop-blur-sm p-8 mt-8 rounded-[2.5rem] border border-white/20 shadow-xl">
               <div className="mb-8 flex items-center justify-between border-b border-gray-100 pb-4">
                 <h2 className="text-3xl font-bold tracking-tight">
@@ -259,32 +290,33 @@ export default function Home() {
               <h4 className="font-bold text-lg text-primary tracking-widest uppercase">Ecosystem</h4>
               <ul className="space-y-4 text-sm text-gray-400">
                 <li><Link href="/about" className="hover:text-white transition-colors">About ShopSphere</Link></li>
-                <li className="hover:text-white transition-colors cursor-pointer">Enterprise Careers</li>
-                <li className="hover:text-white transition-colors cursor-pointer">Press Center</li>
+                <li className="hover:text-white transition-colors cursor-pointer text-xs font-bold uppercase tracking-widest">Careers</li>
+                <li className="hover:text-white transition-colors cursor-pointer text-xs font-bold uppercase tracking-widest">Investor Relations</li>
               </ul>
             </div>
             <div className="space-y-6">
-              <h4 className="font-bold text-lg text-primary tracking-widest uppercase">Monetize</h4>
+              <h4 className="font-bold text-lg text-primary tracking-widest uppercase">Business</h4>
               <ul className="space-y-4 text-sm text-gray-400">
                 <li><Link href="/dashboard/seller" className="hover:text-white transition-colors">Sell on ShopSphere</Link></li>
-                <li className="hover:text-white transition-colors cursor-pointer">Global Affiliates</li>
-                <li className="hover:text-white transition-colors cursor-pointer">Fulfillment by Sphere</li>
+                <li className="hover:text-white transition-colors cursor-pointer text-xs font-bold uppercase tracking-widest">Affiliate Program</li>
+                <li className="hover:text-white transition-colors cursor-pointer text-xs font-bold uppercase tracking-widest">Fulfillment by Sphere</li>
               </ul>
             </div>
             <div className="space-y-6">
-              <h4 className="font-bold text-lg text-primary tracking-widest uppercase">Financials</h4>
+              <h4 className="font-bold text-lg text-primary tracking-widest uppercase">Policies</h4>
               <ul className="space-y-4 text-sm text-gray-400">
-                <li className="hover:text-white transition-colors cursor-pointer">ShopSphere Business</li>
-                <li className="hover:text-white transition-colors cursor-pointer">SpherePoints Rewards</li>
-                <li className="hover:text-white transition-colors cursor-pointer">Currency Exchange</li>
+                <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+                <li><Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
+                <li><Link href="/refund-policy" className="hover:text-white transition-colors">Refund Policy</Link></li>
+                <li><Link href="/shipping-policy" className="hover:text-white transition-colors">Shipping Policy</Link></li>
               </ul>
             </div>
             <div className="space-y-6">
               <h4 className="font-bold text-lg text-primary tracking-widest uppercase">Support</h4>
               <ul className="space-y-4 text-sm text-gray-400">
-                <li><Link href="/faq" className="hover:text-white transition-colors">Order Concierge (FAQ)</Link></li>
-                <li className="hover:text-white transition-colors cursor-pointer">Shipping Logic</li>
-                <li className="hover:text-white transition-colors cursor-pointer">Help Portal</li>
+                <li><Link href="/faq" className="hover:text-white transition-colors">FAQ Center</Link></li>
+                <li className="hover:text-white transition-colors cursor-pointer text-xs font-bold uppercase tracking-widest">Live Chat</li>
+                <li className="hover:text-white transition-colors cursor-pointer text-xs font-bold uppercase tracking-widest">Contact Us</li>
               </ul>
             </div>
           </div>
@@ -292,11 +324,6 @@ export default function Home() {
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center text-[#131921] font-bold text-2xl shadow-xl">S</div>
               <span className="font-headline font-bold text-3xl tracking-tighter">ShopSphere</span>
-            </div>
-            <div className="flex flex-wrap justify-center gap-x-12 gap-y-4 text-[10px] text-gray-500 font-bold uppercase tracking-widest">
-              <span className="hover:text-white transition-colors cursor-pointer">Governance</span>
-              <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Matrix</Link></li>
-              <li><Link href="/terms" className="hover:text-white transition-colors">AI Ethics Policy (Terms)</Link></li>
             </div>
             <p className="text-[10px] text-gray-600 font-bold uppercase tracking-[0.3em]">© 2024 ShopSphere Global Holdings, Inc.</p>
           </div>
