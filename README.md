@@ -26,3 +26,4 @@ ShopSphere is a Progressive Web App. It features offline support hints, standalo
 
 ---
 © 2024 ShopSphere Global Holdings, Inc.
+# ShopSphere
