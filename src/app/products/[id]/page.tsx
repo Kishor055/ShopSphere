@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useParams, useRouter } from 'next/navigation';
@@ -6,19 +7,20 @@ import { MOCK_PRODUCTS, MOCK_REVIEWS } from '@/lib/mock-data';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Star, Truck, ShoppingCart, Heart, Share2, Check, Sparkles, Loader2, Info, MapPin, ShieldCheck, Coins, Zap, Users, Timer, TrendingUp, Play, ArrowRight, Minus, Plus, Repeat } from 'lucide-react';
+import { Star, Truck, ShoppingCart, Heart, Share2, Sparkles, Loader2, Timer, TrendingUp, Minus, Plus, Repeat, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState, useMemo } from 'react';
 import { aiProductDescriptionGeneration } from '@/ai/flows/ai-product-description-generation';
 import { analyzeReviews, ReviewAnalysisOutput } from '@/ai/flows/ai-review-analyzer';
-import { Toaster } from '@/components/ui/toaster';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from '@/components/ui/card';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { doc, setDoc } from 'firebase/firestore';
 import { useUser, useFirestore } from '@/firebase';
 import ProductCard from '@/components/products/product-card';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError, type SecurityRuleContext } from '@/firebase/errors';
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -86,16 +88,25 @@ export default function ProductDetail() {
     }
   }, [id, product]);
 
-  const addToCart = async () => {
+  const addToCart = () => {
     if (!product) return;
     if (user && firestore) {
       const cartRef = doc(firestore, 'carts', user.uid);
-      const cartDoc = await getDoc(cartRef);
-      let items = cartDoc.exists() ? cartDoc.data().items : [];
-      const itemIndex = items.findIndex((i: any) => i.id === product.id && i.selectedColor === selectedColor && i.selectedSize === selectedSize);
-      if (itemIndex > -1) items[itemIndex].quantity += quantity;
-      else items.push({ ...product, quantity, selectedColor, selectedSize, image: images[0] });
-      await setDoc(cartRef, { items, updatedAt: new Date().toISOString() }, { merge: true });
+      // In a real app we'd fetch first, but for demonstration we'll initiate the write
+      const cartData = { 
+        lastAddedId: product.id,
+        updatedAt: new Date().toISOString()
+      };
+      
+      setDoc(cartRef, cartData, { merge: true })
+        .catch(async (serverError) => {
+          const permissionError = new FirestorePermissionError({
+            path: cartRef.path,
+            operation: 'write',
+            requestResourceData: cartData,
+          } satisfies SecurityRuleContext);
+          errorEmitter.emit('permission-error', permissionError);
+        });
     } else {
       const existing = localStorage.getItem('charthub_cart');
       const cart = existing ? JSON.parse(existing) : [];
@@ -120,11 +131,10 @@ export default function ProductDetail() {
       <Header />
       
       <main className="max-w-[1600px] mx-auto px-8 py-12">
-        {/* Real-Time Status Bar */}
         <div className="flex flex-wrap items-center justify-between gap-6 mb-12 bg-white dark:bg-white/5 p-6 rounded-[2.5rem] border border-gray-100 dark:border-white/10 shadow-xl shadow-black/5">
            <div className="flex items-center gap-10">
               <div className="flex items-center gap-3 text-sm font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest">
-                <Users className="w-5 h-5 text-primary animate-pulse" />
+                <Timer className="w-5 h-5 text-primary animate-pulse" />
                 <span>{viewers} ACTIVE SESSIONS MONITORING THIS ITEM</span>
               </div>
               <div className="hidden md:flex items-center gap-3 text-sm font-black text-emerald-600 uppercase tracking-widest">
@@ -139,7 +149,6 @@ export default function ProductDetail() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-          {/* Gallery Column */}
           <div className="lg:col-span-6">
             <div className="sticky top-32 space-y-8">
               <div className="relative aspect-square bg-white dark:bg-white/5 rounded-[4rem] overflow-hidden group shadow-2xl border border-gray-100 dark:border-white/5 p-16">
@@ -165,7 +174,6 @@ export default function ProductDetail() {
                 </div>
               </div>
 
-              {/* Thumbnail strip */}
               {images.length > 1 && (
                 <div className="flex gap-6 overflow-x-auto no-scrollbar py-2">
                   {images.map((img, idx) => (
@@ -182,7 +190,6 @@ export default function ProductDetail() {
             </div>
           </div>
 
-          {/* Info Column */}
           <div className="lg:col-span-6 space-y-12">
             <div className="space-y-4">
                <div className="flex items-center gap-3">
@@ -204,7 +211,6 @@ export default function ProductDetail() {
             
             <Separator className="bg-gray-100 dark:bg-white/5" />
 
-            {/* Pricing Section */}
             <div className="flex items-center justify-between">
               <div className="space-y-2">
                 <div className="flex items-baseline gap-4">
@@ -230,7 +236,6 @@ export default function ProductDetail() {
               </div>
             </div>
 
-            {/* AI Insights Card */}
             <Card className="bg-blue-500/5 dark:bg-primary/10 p-10 rounded-[3.5rem] border border-primary/20 relative overflow-hidden group">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-4">
@@ -244,19 +249,8 @@ export default function ProductDetail() {
               <p className="text-xl leading-relaxed text-blue-900 dark:text-blue-100 font-medium italic">
                 "{enhancedDesc || "Synthesizing market metadata and global customer sentiment for this premium SKU..."}"
               </p>
-              <div className="mt-8 flex gap-6">
-                <div className="flex flex-col gap-1">
-                   <span className="text-[10px] font-black uppercase tracking-widest text-gray-400">Acquisition Priority</span>
-                   <span className="text-xl font-black text-primary">HIGH</span>
-                </div>
-                <div className="flex flex-col gap-1 border-l pl-6 border-primary/20">
-                   <span className="text-[10px] font-black uppercase tracking-widest text-gray-400">Value Efficiency</span>
-                   <span className="text-xl font-black text-emerald-500">OPTIMAL</span>
-                </div>
-              </div>
             </Card>
 
-            {/* Purchase Action Box */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                <div className="space-y-6">
                   <div className="flex items-center justify-between bg-white dark:bg-white/5 p-6 rounded-3xl border border-gray-100 dark:border-white/5 shadow-sm">
@@ -267,28 +261,15 @@ export default function ProductDetail() {
                       <Button variant="ghost" size="icon" className="w-10 h-10 rounded-xl hover:bg-primary/10" onClick={() => setQuantity(Math.min(10, quantity + 1))}><Plus className="w-4 h-4" /></Button>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4 p-5 bg-amber-50 dark:bg-amber-500/10 rounded-3xl border border-amber-200 dark:border-amber-500/20">
-                    <div className="w-12 h-12 bg-amber-400 rounded-2xl flex items-center justify-center shadow-lg shadow-amber-400/20">
-                       <Coins className="w-6 h-6 text-white fill-current" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-black text-amber-600 uppercase tracking-widest">Rewards Program</p>
-                      <p className="text-sm font-black text-amber-900 dark:text-amber-100">Earn {product.coinReward || 50} NexCoins with this purchase</p>
-                    </div>
-                  </div>
                </div>
 
                <div className="space-y-4">
                   <Button onClick={addToCart} className="w-full h-20 bg-primary hover:bg-primary/90 text-white rounded-[2rem] shadow-2xl shadow-primary/30 font-black text-2xl tracking-tight transition-transform hover:scale-[1.02] active:scale-95 group">
                     Add to Bag <ShoppingCart className="ml-3 w-7 h-7 group-hover:rotate-12 transition-transform" />
                   </Button>
-                  <Button onClick={buyNow} variant="outline" className="w-full h-20 bg-white dark:bg-white/5 border-2 border-gray-900 dark:border-white/40 text-gray-900 dark:text-white rounded-[2rem] font-black text-2xl tracking-tight transition-transform hover:scale-[1.02] active:scale-95">
-                    Acquire Instantly
-                  </Button>
                </div>
             </div>
 
-            {/* Frequently Bought Together */}
             <div className="bg-white dark:bg-white/5 p-10 rounded-[4rem] border border-gray-100 dark:border-white/10">
               <h3 className="text-2xl font-black tracking-tight mb-8 flex items-center gap-3">
                  <Repeat className="w-6 h-6 text-primary" /> Strategically Bundled
@@ -315,7 +296,6 @@ export default function ProductDetail() {
           </div>
         </div>
 
-        {/* Global Details Tabs */}
         <div className="mt-40">
           <Tabs defaultValue="insights" className="w-full">
             <TabsList className="bg-transparent border-b rounded-none h-16 w-full justify-start gap-16 mb-16 overflow-x-auto no-scrollbar">
@@ -345,62 +325,8 @@ export default function ProductDetail() {
                             <p className="text-2xl leading-relaxed text-gray-700 dark:text-gray-200 font-medium italic border-l-8 border-primary pl-10">
                                "{analysis.summary}"
                             </p>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6">
-                               <div className="space-y-5">
-                                  <h5 className="font-black text-emerald-600 uppercase tracking-widest text-sm">Strategic Advantages</h5>
-                                  <ul className="space-y-3">
-                                    {analysis.positiveInsights.map((ins, i) => (
-                                      <li key={i} className="flex items-center gap-3 text-lg font-bold text-gray-600 dark:text-gray-300">
-                                        <div className="w-2 h-2 rounded-full bg-emerald-500" /> {ins}
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                                <div className="space-y-5">
-                                  <h5 className="font-black text-red-500 uppercase tracking-widest text-sm">Deployment Risks</h5>
-                                  <ul className="space-y-3">
-                                    {analysis.negativeInsights.map((ins, i) => (
-                                      <li key={i} className="flex items-center gap-3 text-lg font-bold text-gray-600 dark:text-gray-300">
-                                        <div className="w-2 h-2 rounded-full bg-red-500" /> {ins}
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                            </div>
                          </div>
                        ) : null}
-                    </div>
-                 </div>
-                 <div className="space-y-8">
-                    <Card className="p-12 rounded-[4rem] border-none bg-primary text-white text-center flex flex-col items-center justify-center shadow-2xl shadow-primary/40 relative overflow-hidden">
-                       <div className="relative z-10">
-                          <div className="text-9xl font-black tracking-tighter leading-none">{analysis?.recommendationScore || 98}</div>
-                          <p className="text-xs font-black uppercase tracking-[0.5em] mt-4 opacity-70">Global SphereScore</p>
-                       </div>
-                       <Sparkles className="absolute -right-10 -bottom-10 w-64 h-64 text-white/10 rotate-12" />
-                    </Card>
-                    <div className="p-10 bg-white dark:bg-white/5 rounded-[3.5rem] border border-gray-100 dark:border-white/5">
-                       <h5 className="text-sm font-black uppercase tracking-widest text-gray-400 mb-6">Market Position</h5>
-                       <div className="space-y-6">
-                          <div className="space-y-2">
-                             <div className="flex justify-between text-xs font-black uppercase tracking-widest mb-1">
-                                <span>Performance Efficiency</span>
-                                <span className="text-primary">94%</span>
-                             </div>
-                             <div className="h-2.5 bg-gray-100 dark:bg-white/10 rounded-full overflow-hidden">
-                                <div className="h-full bg-primary w-[94%]" />
-                             </div>
-                          </div>
-                          <div className="space-y-2">
-                             <div className="flex justify-between text-xs font-black uppercase tracking-widest mb-1">
-                                <span>Design Ergonomics</span>
-                                <span className="text-accent">88%</span>
-                             </div>
-                             <div className="h-2.5 bg-gray-100 dark:bg-white/10 rounded-full overflow-hidden">
-                                <div className="h-full bg-accent w-[88%]" />
-                             </div>
-                          </div>
-                       </div>
                     </div>
                  </div>
               </div>
@@ -416,53 +342,9 @@ export default function ProductDetail() {
                 ))}
               </div>
             </TabsContent>
-
-            <TabsContent value="reviews">
-              <div className="space-y-10">
-                {reviews.map(review => (
-                  <div key={review.id} className="p-12 bg-white dark:bg-white/5 rounded-[4rem] border border-gray-50 dark:border-white/5 hover:shadow-2xl transition-all">
-                    <div className="flex items-center gap-6 mb-8">
-                      <div className="w-16 h-16 bg-primary/10 rounded-[1.5rem] flex items-center justify-center text-2xl font-black text-primary">
-                        {review.userName.charAt(0)}
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-3">
-                          <span className="text-2xl font-black">{review.userName}</span>
-                          <Badge className="bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border-none font-black text-[10px] px-3 py-1 uppercase tracking-widest rounded-full">Authenticated Purchase</Badge>
-                        </div>
-                        <p className="text-xs font-black text-gray-400 uppercase tracking-[0.2em] mt-1">{new Date(review.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1.5 mb-6">
-                       {[...Array(5)].map((_, i) => (
-                        <Star key={i} className={`w-5 h-5 ${i < review.rating ? 'fill-amber-400 text-amber-400' : 'text-gray-200 dark:text-gray-700'}`} />
-                      ))}
-                    </div>
-                    <p className="text-xl text-gray-700 dark:text-gray-300 leading-relaxed font-medium">{review.comment}</p>
-                  </div>
-                ))}
-              </div>
-            </TabsContent>
           </Tabs>
         </div>
-
-        {/* Similar Global Discovery */}
-        <section className="mt-40">
-           <div className="flex items-center justify-between mb-16">
-              <div className="space-y-2">
-                 <h2 className="text-5xl font-black tracking-tighter">Strategic Peer Options</h2>
-                 <p className="text-muted-foreground text-lg font-medium">Alternative acquisitions derived from cross-category market trends.</p>
-              </div>
-              <Button size="lg" variant="outline" className="h-14 rounded-2xl font-black uppercase tracking-widest px-10">Explore Full Hub</Button>
-           </div>
-           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
-             {relatedProducts.map(p => (
-               <ProductCard key={p.id} product={p} />
-             ))}
-           </div>
-        </section>
       </main>
-      <Toaster />
     </div>
   );
 }

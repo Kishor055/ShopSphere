@@ -26,100 +26,10 @@
       "imageHint": "samsung galaxy phone"
     },
     {
-      "id": "dyson-v15",
-      "description": "Dyson V15 Detect Cordless Vacuum",
-      "imageUrl": "https://picsum.photos/seed/dyson/600/400",
-      "imageHint": "cordless vacuum"
-    },
-    {
-      "id": "nintendo-switch",
-      "description": "Nintendo Switch OLED Model",
-      "imageUrl": "https://picsum.photos/seed/switch/600/400",
-      "imageHint": "nintendo switch console"
-    },
-    {
-      "id": "kindle-pw",
-      "description": "Kindle Paperwhite 16GB",
-      "imageUrl": "https://picsum.photos/seed/kindle/600/400",
-      "imageHint": "kindle e-reader"
-    },
-    {
-      "id": "instant-pot",
-      "description": "Instant Pot Duo Plus 9-in-1",
-      "imageUrl": "https://picsum.photos/seed/instantpot/600/400",
-      "imageHint": "pressure cooker"
-    },
-    {
-      "id": "nike-air-max",
-      "description": "Nike Air Max 270 Lifestyle Shoes",
-      "imageUrl": "https://picsum.photos/seed/nike/600/400",
-      "imageHint": "nike sneakers"
-    },
-    {
-      "id": "levis-511",
-      "description": "Levi's Men's 511 Slim Fit Jeans",
-      "imageUrl": "https://picsum.photos/seed/levis/600/400",
-      "imageHint": "levis jeans"
-    },
-    {
-      "id": "hp-book-set",
-      "description": "Harry Potter Paperback Box Set (Books 1-7)",
-      "imageUrl": "https://picsum.photos/seed/hpbooks/600/400",
-      "imageHint": "harry potter books"
-    },
-    {
-      "id": "lg-oled-c3",
-      "description": "LG C3 Series 65-Inch OLED 4K Smart TV",
-      "imageUrl": "https://picsum.photos/seed/lgtv/600/400",
-      "imageHint": "oled tv"
-    },
-    {
-      "id": "airpods-pro-2",
-      "description": "Apple AirPods Pro (2nd Generation)",
-      "imageUrl": "https://picsum.photos/seed/airpods/600/400",
-      "imageHint": "airpods pro"
-    },
-    {
-      "id": "nespresso-vertuo",
-      "description": "Nespresso Vertuo Next Coffee Machine",
-      "imageUrl": "https://picsum.photos/seed/nespresso/600/400",
-      "imageHint": "coffee machine"
-    },
-    {
-      "id": "yeti-rambler",
-      "description": "YETI Rambler 30 oz Tumbler",
-      "imageUrl": "https://picsum.photos/seed/yeti/600/400",
-      "imageHint": "yeti tumbler"
-    },
-    {
-      "id": "stanley-quencher",
-      "description": "Stanley Quencher H2.0 FlowState Tumbler",
-      "imageUrl": "https://picsum.photos/seed/stanley/600/400",
-      "imageHint": "stanley cup"
-    },
-    {
-      "id": "rayban-classic",
-      "description": "Ray-Ban Classic Wayfarer Sunglasses",
-      "imageUrl": "https://picsum.photos/seed/rayban/600/400",
-      "imageHint": "rayban sunglasses"
-    },
-    {
-      "id": "lego-millennium",
-      "description": "LEGO Star Wars Millennium Falcon",
-      "imageUrl": "https://picsum.photos/seed/lego/600/400",
-      "imageHint": "lego star wars"
-    },
-    {
-      "id": "fitbit-charge-6",
-      "description": "Fitbit Charge 6 Fitness Tracker",
-      "imageUrl": "https://picsum.photos/seed/fitbit/600/400",
-      "imageHint": "fitness tracker"
-    },
-    {
-      "id": "bose-soundbar",
-      "description": "Bose Smart Soundbar 900",
-      "imageUrl": "https://picsum.photos/seed/bose/600/400",
-      "imageHint": "bose soundbar"
+      "id": "prod1",
+      "description": "Premium Wireless Headphones",
+      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageHint": "wireless headphones"
     }
   ]
 }

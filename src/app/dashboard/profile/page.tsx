@@ -8,10 +8,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useUser, useFirestore } from '@/firebase';
-import { doc, updateDoc, setDoc } from 'firebase/firestore';
+import { doc, updateDoc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { User, Mail, Phone, MapPin, Shield, Trash2, Camera, Loader2, Save } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { errorEmitter } from '@/firebase/error-emitter';
+import { FirestorePermissionError, type SecurityRuleContext } from '@/firebase/errors';
 
 export default function ProfilePage() {
   const { user, loading: authLoading } = useUser();
@@ -36,24 +38,33 @@ export default function ProfilePage() {
     }
   }, [user]);
 
-  const handleUpdateProfile = async (e: React.FormEvent) => {
+  const handleUpdateProfile = (e: React.FormEvent) => {
     e.preventDefault();
     if (!firestore || !user) return;
 
     setLoading(true);
-    try {
-      const userRef = doc(firestore, 'users', user.uid);
-      await updateDoc(userRef, {
-        displayName: formData.displayName,
-        phoneNumber: formData.phoneNumber
+    const userRef = doc(firestore, 'users', user.uid);
+    const updateData = {
+      displayName: formData.displayName,
+      phoneNumber: formData.phoneNumber
+    };
+
+    updateDoc(userRef, updateData)
+      .then(() => {
+        toast({ title: "Profile Updated", description: "Your global ShopSphere settings have been saved." });
+        setIsEditing(false);
+      })
+      .catch(async (serverError) => {
+        const permissionError = new FirestorePermissionError({
+          path: userRef.path,
+          operation: 'update',
+          requestResourceData: updateData,
+        } satisfies SecurityRuleContext);
+        errorEmitter.emit('permission-error', permissionError);
+      })
+      .finally(() => {
+        setLoading(false);
       });
-      toast({ title: "Profile Updated", description: "Your global ShopSphere settings have been saved." });
-      setIsEditing(false);
-    } catch (error: any) {
-      toast({ variant: "destructive", title: "Update Failed", description: error.message });
-    } finally {
-      setLoading(false);
-    }
   };
 
   if (authLoading) return <div className="min-h-screen flex items-center justify-center"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>;
